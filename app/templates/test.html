@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SalesHunter AI - Revolutionary Client Acquisition System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #f8f9fa;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero .subheadline {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            padding: 20px 50px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.5);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section {
+            padding: 80px 20px;
+        }
+        
+        .section h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #2c3e50;
+        }
+        
+        .pain-points {
+            background: white;
+        }
+        
+        .pain-point {
+            background: #fff5f5;
+            border-left: 4px solid #ef476f;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        
+        .pain-point h3 {
+            color: #ef476f;
+            margin-bottom: 10px;
+        }
+        
+        .benefits {
+            background: #f0f7ff;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .benefit-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .benefit-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .features {
+            background: white;
+        }
+        
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .feature-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+        
+        .feature-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .proof {
+            background: #fffbf0;
+            text-align: center;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin: 40px 0;
+        }
+        
+        .stat {
+            padding: 20px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #ff6b35;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: #555;
+        }
+        
+        .guarantee {
+            background: #f0fff4;
+            padding: 50px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .guarantee h3 {
+            color: #06d6a0;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .pricing {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .price-box {
+            background: white;
+            color: #2c3e50;
+            padding: 50px;
+            border-radius: 20px;
+            max-width: 600px;
+            margin: 40px auto;
+        }
+        
+        .original-price {
+            font-size: 1.5rem;
+            text-decoration: line-through;
+            color: #999;
+        }
+        
+        .current-price {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #ff6b35;
+            margin: 20px 0;
+        }
+        
+        .price-detail {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .bonus-section {
+            background: white;
+        }
+        
+        .bonus-item {
+            background: linear-gradient(135deg, #ffd23f 0%, #ff8a5c 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .bonus-item h4 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .bonus-value {
+            font-weight: 700;
+            color: #ef476f;
+        }
+        
+        .urgency {
+            background: #fff5f5;
+            border: 3px solid #ef476f;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .urgency h3 {
+            color: #ef476f;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .faq {
+            background: white;
+        }
+        
+        .faq-item {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .faq-item h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .final-cta {
+            background: linear-gradient(135deg, #ff6b35 0%, #f77f00 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .final-cta h2 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .current-price {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="container">
+            <h1>Discover 5 Ready-To-Pitch Clients in the Next 15 Minutes Using AI-Powered Client Intelligence</h1>
+            <p class="subheadline">Stop Wasting Time on Cold Outreach That Gets Ignored... Start Landing High-Paying Clients Who NEED Your Services Right Now</p>
+            <a href="#order" class="cta-button">GET INSTANT ACCESS NOW</a>
+        </div>
+    </div>
+
+    <div class="section pain-points">
+        <div class="container">
+            <h2>Are You Tired Of...</h2>
+            
+            <div class="pain-point">
+                <h3>Spending Hours Searching for Potential Clients Online?</h3>
+                <p>Manually browsing directories, Google Maps, and social media hoping to find businesses that might need your services is exhausting and time-consuming.</p>
+            </div>
+            
+            <div class="pain-point">
+                <h3>Sending Generic Messages That Get Zero Response?</h3>
+                <p>Your outreach emails and DMs go straight to the trash because they don't address the specific pain points of each business.</p>
+            </div>
+            
+            <div class="pain-point">
+                <h3>Not Knowing Which Businesses Are Actually Ready to Buy?</h3>
+                <p>You waste precious time pitching to businesses that aren't interested, don't have budget, or aren't ready to make a decision.</p>
+            </div>
+            
+            <div class="pain-point">
+                <h3>Feeling Overwhelmed by the "Client Hunting" Process?</h3>
+                <p>Finding clients shouldn't feel like a full-time job... but right now it probably does.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section benefits">
+        <div class="container">
+            <h2>What If You Could...</h2>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h3>Find 5 Perfect-Fit Clients in 15 Minutes</h3>
+                    <p>Our AI-powered system scans multiple directories simultaneously and delivers a curated list of businesses that match your exact criteria.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <h3>Know Exactly What Problems They're Facing</h3>
+                    <p>Get detailed vulnerability reports showing weak websites, poor reviews, missing online presence, and other pain points you can solve.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <h3>See Their "Profit Score" Before You Reach Out</h3>
+                    <p>Our proprietary algorithm ranks each client by their likelihood to convert and potential value, so you focus on winners first.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <h3>Generate Personalized Outreach in Seconds</h3>
+                    <p>AI writes custom emails and DMs based on each business's specific weaknesses and your service offering.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <h3>Track Everything in One Dashboard</h3>
+                    <p>Manage all your clients, searches, and outreach campaigns in a beautiful, easy-to-use interface.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <h3>Export & Import With One Click</h3>
+                    <p>Download your clients as CSV files to use in your CRM, email tools, or spreadsheets instantly.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section features">
+        <div class="container">
+            <h2>Powerful Features That Close Deals</h2>
+            
+            <div class="feature-list">
+                <div class="feature-item">
+                    <h4>Multi-Source Client Discovery</h4>
+                    <p>AI intelligence for Yellow Pages, Yelp, Google Maps, and more - all at once</p>
+                </div>
+                
+                <div class="feature-item">
+                    <h4>AI Vulnerability Analysis</h4>
+                    <p>Identifies weak websites, poor reviews, SEO problems, and business gaps</p>
+                </div>
+                
+                <div class="feature-item">
+                    <h4>Profit Score Ranking</h4>
+                    <p>Automatically scores clients from 1-100 based on conversion potential</p>
+                </div>
+                
+                <div class="feature-item">
+                    <h4>Smart Message Generator</h4>
+                    <p>Creates personalized outreach in 3 tones: Friendly, Expert, or Bold</p>
+                </div>
+                
+                <div class="feature-item">
+                    <h4>Advanced Analytics</h4>
+                    <p>Track searches, clients, profit scores, and high-value opportunities</p>
+                </div>
+                
+                <div class="feature-item">
+                    <h4>Client Management System</h4>
+                    <p>Organize, filter, and manage all your clients in one place</p>
+                </div>
+                
+                <div class="feature-item">
+                    <h4>Batch Export Tools</h4>
+                    <p>Download all clients or specific searches as CSV files instantly</p>
+                </div>
+                
+                <div class="feature-item">
+                    <h4>Training & Support</h4>
+                    <p>Step-by-step tutorials, ROI calculator, and help center included</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section proof">
+        <div class="container">
+            <h2>Real Results From Real Users</h2>
+            
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number">15min</div>
+                    <div class="stat-label">Average Time to Find 5 Clients</div>
+                </div>
+                
+                <div class="stat">
+                    <div class="stat-number">87%</div>
+                    <div class="stat-label">Response Rate Improvement</div>
+                </div>
+                
+                <div class="stat">
+                    <div class="stat-number">$12K+</div>
+                    <div class="stat-label">Average Monthly Revenue Increase</div>
+                </div>
+                
+                <div class="stat">
+                    <div class="stat-number">10X</div>
+                    <div class="stat-label">Faster Than Manual Search</div>
+                </div>
+            </div>
+            
+            <div class="guarantee">
+                <h3>🛡️ 30-Day Money-Back Guarantee</h3>
+                <p style="font-size: 1.1rem; margin-top: 15px;">If SalesHunter AI doesn't help you find and land better clients in the next 30 days, just email us and we'll refund every penny. No questions asked.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section pricing">
+        <div class="container">
+            <h2 style="color: white;">Special Launch Pricing</h2>
+            
+            <div class="price-box">
+                <p class="original-price">Regular Price: $497</p>
+                <p class="current-price">$97</p>
+                <p class="price-detail">One-Time Payment • Lifetime Access</p>
+                
+                <a href="#order" class="cta-button">SECURE YOUR ACCESS NOW</a>
+                
+                <p style="margin-top: 20px; color: #666;">🔒 Secure Checkout • Instant Access • 30-Day Guarantee</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section bonus-section">
+        <div class="container">
+            <h2>LIMITED TIME BONUSES</h2>
+            <p style="text-align: center; font-size: 1.2rem; margin-bottom: 40px;">Order Now and Get These Premium Bonuses FREE!</p>
+            
+            <div class="bonus-item">
+                <h4>🎁 BONUS #1: High-Ticket Client Closing Scripts</h4>
+                <p>Proven email and call scripts that convert clients into $2,000+ clients. <span class="bonus-value">($197 Value)</span></p>
+            </div>
+            
+            <div class="bonus-item">
+                <h4>🎁 BONUS #2: 50 Profitable Niches Database</h4>
+                <p>Pre-researched list of 50 high-demand, high-profit service niches with client-finding strategies. <span class="bonus-value">($97 Value)</span></p>
+            </div>
+            
+            <div class="bonus-item">
+                <h4>🎁 BONUS #3: Outreach Automation Toolkit</h4>
+                <p>Templates, workflows, and tools to automate your entire client acquisition process. <span class="bonus-value">($147 Value)</span></p>
+            </div>
+            
+            <div class="bonus-item">
+                <h4>🎁 BONUS #4: ROI Calculator & Pitch Deck Templates</h4>
+                <p>Professional presentation tools to show clients their potential ROI and close deals faster. <span class="bonus-value">($77 Value)</span></p>
+            </div>
+            
+            <p style="text-align: center; margin-top: 30px; font-size: 1.3rem; font-weight: 700;">Total Bonus Value: <span style="color: #ff6b35;">$518</span></p>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="container">
+            <div class="urgency">
+                <h3>⚠️ WARNING: Limited Time Offer</h3>
+                <p style="font-size: 1.1rem;">This special $97 launch price is only available for the first 100 customers. After that, the price increases to $497. Don't miss out on this opportunity to transform your client acquisition process!</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section faq">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <h4>Q: What types of businesses can I find with this system?</h4>
+                <p>A: Any local business in any niche! Restaurants, salons, contractors, lawyers, doctors, retailers - if they're listed online, our AI will find them and analyze their weaknesses.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h4>Q: Do I need technical skills to use this?</h4>
+                <p>A: Absolutely not! The system is point-and-click simple. Just enter the business type and location, and our AI does all the heavy lifting.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h4>Q: How is this different from just Googling businesses?</h4>
+                <p>A: Manual searching takes hours and gives you basic info. Our AI analyzes vulnerabilities, scores profit potential, generates personalized outreach, and delivers everything in a beautiful dashboard in minutes.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h4>Q: Will this work for my service/agency?</h4>
+                <p>A: Yes! Whether you offer web design, SEO, social media management, consulting, or any B2B service, this system identifies businesses with problems you can solve.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h4>Q: Is there a monthly fee?</h4>
+                <p>A: No! Pay once, use forever. No hidden fees, no recurring charges, no upsells required.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h4>Q: What if I can't get it to work?</h4>
+                <p>A: We include complete training, a help center, and email support. Plus, you're covered by our 30-day money-back guarantee. If it doesn't work for you, we'll refund you completely.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="final-cta">
+        <div class="container">
+            <h2>Ready to Find Your Next 5 Clients in 15 Minutes?</h2>
+            <p style="font-size: 1.3rem; margin-bottom: 40px;">Join hundreds of entrepreneurs, freelancers, and agency owners who are using AI to automate their client acquisition and scale their businesses faster than ever.</p>
+            
+            <a href="#order" class="cta-button" style="background: white; color: #ff6b35;">GET INSTANT ACCESS - ONLY $97</a>
+            
+            <p style="margin-top: 30px; font-size: 1.1rem;">✅ Instant Access • ✅ Lifetime License • ✅ All Bonuses Included • ✅ 30-Day Guarantee</p>
+        </div>
+    </div>
+
+    <div style="background: #2c3e50; color: white; padding: 40px 20px; text-align: center;">
+        <p>&copy; 2025 SalesHunter AI. All Rights Reserved.</p>
+        <p style="margin-top: 10px; opacity: 0.7;">ClickBank is the retailer of products on this site. CLICKBANK® is a registered trademark of Click Sales Inc., a Delaware corporation located at 1444 S. Entertainment Ave., Suite 410 Boise, ID 83709, USA and used by permission.</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}{{ proposal.title }} - Proposal{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;">
+    <div style="margin-bottom: 2rem;">
+        <a href="{{ url_for('proposals') }}" class="btn btn-secondary">
+            <i class="ph-bold ph-arrow-left"></i> Back to Proposals
+        </a>
+        <button onclick="window.print()" class="btn btn-primary">
+            <i class="ph-bold ph-printer"></i> Print / Save PDF
+        </button>
+    </div>
+
+    <div class="proposal-document card" style="padding: 3rem;">
+        <div style="text-align: center; margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 2px solid var(--border);">
+            <h1 style="margin-bottom: 0.5rem; color: var(--primary);">PROPOSAL</h1>
+            <p style="color: var(--text-secondary); margin: 0;">{{ proposal.title }}</p>
+        </div>
+
+        <div style="margin-bottom: 3rem;">
+            <h2 style="margin-bottom: 1rem;">Client Information</h2>
+            <p><strong>Business:</strong> {{ proposal.business_name }}</p>
+            {% if proposal.email %}<p><strong>Email:</strong> {{ proposal.email }}</p>{% endif %}
+            {% if proposal.phone %}<p><strong>Phone:</strong> {{ proposal.phone }}</p>{% endif %}
+            {% if proposal.address %}<p><strong>Address:</strong> {{ proposal.address }}</p>{% endif %}
+        </div>
+
+        {% if proposal.service_description %}
+        <div style="margin-bottom: 3rem;">
+            <h2 style="margin-bottom: 1rem;">Service Description</h2>
+            <p style="white-space: pre-wrap;">{{ proposal.service_description }}</p>
+        </div>
+        {% endif %}
+
+        {% if proposal.deliverables %}
+        <div style="margin-bottom: 3rem;">
+            <h2 style="margin-bottom: 1rem;">Deliverables</h2>
+            <div style="background: var(--bg); padding: 1.5rem; border-radius: 8px;">
+                <pre style="white-space: pre-wrap; margin: 0;">{{ proposal.deliverables }}</pre>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if proposal.timeline %}
+        <div style="margin-bottom: 3rem;">
+            <h2 style="margin-bottom: 1rem;">Timeline</h2>
+            <p>{{ proposal.timeline }}</p>
+        </div>
+        {% endif %}
+
+        <div style="margin-bottom: 3rem; padding: 2rem; background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(0, 78, 137, 0.1)); border-radius: 12px; text-align: center;">
+            <h2 style="margin-bottom: 0.5rem;">Investment</h2>
+            <p style="font-size: 3rem; font-weight: 700; color: var(--primary); margin: 0;">${{ "%.2f"|format(proposal.price) }}</p>
+        </div>
+
+        <div style="margin-top: 4rem; padding-top: 2rem; border-top: 2px solid var(--border); text-align: center; color: var(--text-secondary);">
+            <p style="margin: 0;">Created on {{ proposal.created_at }}</p>
+            <p style="margin: 0.5rem 0 0 0; font-size: 0.875rem;">Status: <strong>{{ proposal.status }}</strong></p>
+        </div>
+    </div>
+</div>
+
+<style>
+@media print {
+    .navbar, .sidebar, .btn, nav, aside { display: none !important; }
+    .main-content { margin-left: 0 !important; padding: 0 !important; }
+    .proposal-document { box-shadow: none; border: none; }
+}
+</style>
+{% endblock %}

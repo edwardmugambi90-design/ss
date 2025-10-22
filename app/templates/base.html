@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SalesHunter AI{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="{{ url_for('dashboard') }}" class="navbar-brand" onclick="return navigateTo(event, '{{ url_for('dashboard') }}')">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="SalesHunter AI" style="height: 50px; width: auto; border-radius: 8px; margin-right: 0.5rem;">
+            SalesHunter AI
+        </a>
+        <div class="navbar-menu">
+            <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle menu">
+                <i class="ph-bold ph-list"></i>
+            </button>
+            <div class="user-menu">
+                <div class="user-icon" onclick="toggleDropdown()">
+                    {{ session.get('username', 'U')[0].upper() }}
+                </div>
+                <div class="dropdown" id="userDropdown">
+                    <a href="#"><i class="ph ph-user-circle"></i> My Account</a>
+                    <a href="{{ url_for('logout') }}"><i class="ph ph-sign-out"></i> Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+    
+    <aside class="sidebar">
+        <ul class="sidebar-menu">
+            <li class="sidebar-item">
+                <a href="{{ url_for('dashboard') }}" class="sidebar-link {% if request.endpoint == 'dashboard' %}active{% endif %}" onclick="return navigateTo(event, '{{ url_for('dashboard') }}')">
+                    <i class="ph-bold ph-house"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="{{ url_for('find_clients') }}" class="sidebar-link {% if request.endpoint == 'find_clients' %}active{% endif %}" onclick="return navigateTo(event, '{{ url_for('find_clients') }}')">
+                    <i class="ph-bold ph-crosshair"></i>
+                    <span>Lead Hunter</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="{{ url_for('reports') }}" class="sidebar-link {% if request.endpoint == 'reports' %}active{% endif %}" onclick="return navigateTo(event, '{{ url_for('reports') }}')">
+                    <i class="ph-bold ph-detective"></i>
+                    <span>Lead Intel</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="{{ url_for('client_manager') }}" class="sidebar-link {% if request.endpoint == 'client_manager' %}active{% endif %}" onclick="return navigateTo(event, '{{ url_for('client_manager') }}')">
+                    <i class="ph-bold ph-funnel"></i>
+                    <span>Sales Pipeline</span>
+                </a>
+            </li>
+            
+            <li class="sidebar-category">Sales Automation</li>
+            
+            <li class="sidebar-item">
+                <a href="{{ url_for('email_sequences') }}" class="sidebar-link {% if request.endpoint == 'email_sequences' %}active{% endif %}" onclick="return navigateTo(event, '{{ url_for('email_sequences') }}')">
+                    <i class="ph-bold ph-robot"></i>
+                    <span>Auto-Followup</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="{{ url_for('activities') }}" class="sidebar-link {% if request.endpoint == 'activities' %}active{% endif %}" onclick="return navigateTo(event, '{{ url_for('activities') }}')">
+                    <i class="ph-bold ph-activity"></i>
+                    <span>Deal Activity</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="{{ url_for('tasks') }}" class="sidebar-link {% if request.endpoint == 'tasks' %}active{% endif %}" onclick="return navigateTo(event, '{{ url_for('tasks') }}')">
+                    <i class="ph-bold ph-bell-ringing"></i>
+                    <span>Follow-Ups</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="{{ url_for('proposals') }}" class="sidebar-link {% if request.endpoint == 'proposals' %}active{% endif %}" onclick="return navigateTo(event, '{{ url_for('proposals') }}')">
+                    <i class="ph-bold ph-file-text"></i>
+                    <span>Proposals</span>
+                </a>
+            </li>
+            
+            <li class="sidebar-category">Sales Tools</li>
+            
+            <li class="sidebar-item">
+                <a href="{{ url_for('outreach') }}" class="sidebar-link {% if request.endpoint == 'outreach' %}active{% endif %}" onclick="return navigateTo(event, '{{ url_for('outreach') }}')">
+                    <i class="ph-bold ph-megaphone"></i>
+                    <span>Pitch Generator</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="{{ url_for('roi_calculator') }}" class="sidebar-link {% if request.endpoint == 'roi_calculator' %}active{% endif %}" onclick="return navigateTo(event, '{{ url_for('roi_calculator') }}')">
+                    <i class="ph-bold ph-chart-line"></i>
+                    <span>ROI Builder</span>
+                </a>
+            </li>
+
+            <li class="sidebar-category">Resources</li>
+            
+            <li class="sidebar-item">
+                <a href="{{ url_for('training') }}" class="sidebar-link {% if request.endpoint == 'training' %}active{% endif %}" onclick="return navigateTo(event, '{{ url_for('training') }}')">
+                    <i class="ph-bold ph-graduation-cap"></i>
+                    <span>Training</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="{{ url_for('help_center') }}" class="sidebar-link {% if request.endpoint == 'help_center' %}active{% endif %}" onclick="return navigateTo(event, '{{ url_for('help_center') }}')">
+                    <i class="ph-bold ph-question"></i>
+                    <span>Help Center</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="{{ url_for('bonuses') }}" class="sidebar-link {% if request.endpoint == 'bonuses' %}active{% endif %}" onclick="return navigateTo(event, '{{ url_for('bonuses') }}')">
+                    <i class="ph-bold ph-gift"></i>
+                    <span>Bonuses</span>
+                </a>
+            </li>
+            
+            <li class="sidebar-item" style="margin-top: auto; border-top: 1px solid var(--border); padding-top: 1rem;">
+                <a href="{{ url_for('logout') }}" class="sidebar-link">
+                    <i class="ph-bold ph-sign-out"></i>
+                    <span>Logout</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+        <div id="pageLoader" style="display: none; text-align: center; padding: 4rem;">
+            <div class="spinner"></div>
+            <p style="margin-top: 1.5rem; color: var(--text-secondary);">Loading...</p>
+        </div>
+        <div id="contentArea">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.querySelector('.sidebar-overlay');
+            sidebar.classList.toggle('active');
+            if (overlay) {
+                overlay.classList.toggle('active');
+            }
+        }
+        
+        function toggleDropdown() {
+            document.getElementById('userDropdown').classList.toggle('show');
+        }
+
+        window.onclick = function(event) {
+            if (!event.target.matches('.user-icon')) {
+                var dropdowns = document.getElementsByClassName("dropdown");
+                for (var i = 0; i < dropdowns.length; i++) {
+                    var openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains('show')) {
+                        openDropdown.classList.remove('show');
+                    }
+                }
+            }
+            
+            if (window.innerWidth <= 768 && !event.target.closest('.sidebar') && !event.target.closest('.menu-toggle')) {
+                const sidebar = document.querySelector('.sidebar');
+                const overlay = document.querySelector('.sidebar-overlay');
+                if (sidebar && sidebar.classList.contains('active')) {
+                    sidebar.classList.remove('active');
+                    if (overlay) {
+                        overlay.classList.remove('active');
+                    }
+                }
+            }
+        }
+
+        async function navigateTo(event, url) {
+            event.preventDefault();
+            
+            const loader = document.getElementById('pageLoader');
+            const contentArea = document.getElementById('contentArea');
+            
+            loader.style.display = 'block';
+            contentArea.style.opacity = '0.3';
+            
+            try {
+                const response = await fetch(url, {
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                });
+                
+                const html = await response.text();
+                
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                const newContent = doc.querySelector('#contentArea') || doc.querySelector('.container');
+                
+                if (newContent) {
+                    contentArea.innerHTML = newContent.innerHTML;
+                    
+                    document.querySelectorAll('.sidebar-link').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    event.target.closest('.sidebar-link').classList.add('active');
+                    
+                    window.history.pushState({}, '', url);
+                    
+                    const scripts = contentArea.querySelectorAll('script');
+                    scripts.forEach(script => {
+                        const newScript = document.createElement('script');
+                        newScript.textContent = script.textContent;
+                        document.body.appendChild(newScript);
+                        document.body.removeChild(newScript);
+                    });
+                }
+                
+                loader.style.display = 'none';
+                contentArea.style.opacity = '1';
+                
+            } catch (error) {
+                console.error('Navigation error:', error);
+                window.location.href = url;
+            }
+            
+            return false;
+        }
+
+        window.addEventListener('popstate', function(event) {
+            location.reload();
+        });
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

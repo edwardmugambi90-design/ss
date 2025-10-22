@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block title %}Help Center - SalesHunter AI{% endblock %}
+
+{% block content %}
+<div id="contentArea" class="container">
+    <div class="page-header">
+        <h1 class="page-title"><i class="ph-bold ph-question"></i> Help Center</h1>
+        <p class="page-subtitle">Everything you need to master the SalesHunter AI</p>
+    </div>
+
+    <div class="grid">
+        <a href="#getting-started" class="action-card">
+            <div class="action-icon"><i class="ph-bold ph-play-circle"></i></div>
+            <h3 style="font-weight: 700;">Getting Started</h3>
+            <p style="color: var(--text-secondary);">Quick start guide</p>
+        </a>
+        
+        <a href="#finding-clients" class="action-card">
+            <div class="action-icon"><i class="ph-bold ph-magnifying-glass-plus"></i></div>
+            <h3 style="font-weight: 700;">Finding Clients</h3>
+            <p style="color: var(--text-secondary);">How to hunt prospects effectively</p>
+        </a>
+        
+        <a href="#outreach" class="action-card">
+            <div class="action-icon"><i class="ph-bold ph-paper-plane-tilt"></i></div>
+            <h3 style="font-weight: 700;">Outreach Tips</h3>
+            <p style="color: var(--text-secondary);">Best practices for pitching</p>
+        </a>
+    </div>
+
+    <div class="card" id="getting-started">
+        <h2 class="card-header"><i class="ph-bold ph-rocket-launch"></i> Getting Started Guide</h2>
+        <div style="color: var(--text-secondary); line-height: 1.8;">
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 1rem;">Step 1: Find Your First Clients (AI-Powered)</h3>
+            <p>Go to "Lead Hunter" and enter your target business type (e.g., "Dentists", "Coaches", "Agencies") and location (e.g., "Chicago" or "Remote"). The AI will automatically scan Yellow Pages, Yelp, and Google Maps to find the top prospects with the most vulnerabilities - no manual research needed.</p>
+            
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 1rem;">Step 2: Review AI-Generated Lead Intel</h3>
+            <p>Check the Lead Intel page to see AI-analyzed pain point reports. AI automatically identifies problems and calculates profit potential. Focus on businesses with:
+                <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                    <li>🔥 High Urgency rating</li>
+                    <li>Profit Score above 75</li>
+                    <li>Multiple weaknesses identified</li>
+                </ul>
+            </p>
+            
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 1rem;">Step 3: Generate AI-Written Pitches</h3>
+            <p>Use the AI Pitch Generator to create 100% personalized emails or DMs in seconds. AI writes unique messages mentioning each prospect's specific weakness - no generic templates. Choose your tone and let AI do the writing.</p>
+            
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 1rem;">Step 4: Track in Sales Pipeline</h3>
+            <p>Open the Sales Pipeline to see all your clients organized by stage. Drag and drop cards between columns to update deal status. Use quick action buttons (Email/Call) to log activities instantly. Monitor metrics at the top: Total Clients, Hot Clients, Potential Value, and Deals Won.</p>
+
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 1rem;">Step 5: Log Activities & Set Follow-Ups</h3>
+            <p>Go to Deal Activity to log calls, emails, and meetings. Use the search bar or type filter to find specific interactions. In Follow-Ups, create tasks with due dates so you never miss an opportunity. Mark tasks complete as you finish them.</p>
+
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 1rem;">Step 6: Automate with Email Sequences</h3>
+            <p>Visit Auto-Followup to create multi-step email campaigns. Build a sequence (Day 0, Day 3, Day 7), assign clients, and let automation handle follow-ups. Monitor how many clients are enrolled in each sequence.</p>
+        </div>
+    </div>
+
+    <div class="card" id="finding-clients">
+        <h2 class="card-header"><i class="ph-bold ph-lightbulb"></i> Finding Clients - Best Practices</h2>
+        <div style="color: var(--text-secondary); line-height: 1.8;">
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 1rem;">Choose the Right Niche</h3>
+            <p><strong>High-Value Niches:</strong> Dentists, Lawyers, Plumbers, HVAC, Real Estate Agents, Insurance Agents</p>
+            <p><strong>Why?</strong> These businesses have high customer lifetime value and desperately need online presence.</p>
+            
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 1rem;">Target Mid-Sized Cities</h3>
+            <p>Cities with 50,000-500,000 population are ideal. Less competition than major cities, but enough businesses to target.</p>
+            
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 1rem;">Look for These Red Flags</h3>
+            <ul style="margin-left: 2rem;">
+                <li>Rating below 3.5 stars ⭐</li>
+                <li>No website or outdated website</li>
+                <li>Less than 30 reviews</li>
+                <li>No social media presence</li>
+                <li>Slow response rate</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card" id="outreach">
+        <h2 class="card-header"><i class="ph-bold ph-target"></i> Outreach Mastery</h2>
+        <div style="color: var(--text-secondary); line-height: 1.8;">
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 1rem;">When to Use Each Tone</h3>
+            <p><strong>Friendly:</strong> Service businesses (salons, restaurants, retail)</p>
+            <p><strong>Expert:</strong> Professional services (lawyers, accountants, consultants)</p>
+            <p><strong>Bold:</strong> Struggling businesses with urgent problems (low ratings, no website)</p>
+            
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 1rem;">Follow-Up Schedule</h3>
+            <ul style="margin-left: 2rem;">
+                <li><strong>Day 1:</strong> Initial outreach</li>
+                <li><strong>Day 3:</strong> First follow-up (if no response)</li>
+                <li><strong>Day 7:</strong> Second follow-up with social proof</li>
+                <li><strong>Day 14:</strong> Final follow-up with scarcity</li>
+            </ul>
+            
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 1rem;">Increase Response Rates</h3>
+            <p>✅ Personalize with their specific pain point<br>
+            ✅ Lead with value, not your service<br>
+            ✅ Include specific numbers (their rating, competitor comparison)<br>
+            ✅ Clear call-to-action (15-min call, free audit)<br>
+            ✅ Send during business hours (10am-4pm)</p>
+        </div>
+    </div>
+
+    <div class="card" id="pipeline-features">
+        <h2 class="card-header"><i class="ph-bold ph-kanban"></i> Using the Sales Pipeline</h2>
+        <div style="color: var(--text-secondary); line-height: 1.8;">
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 1rem;">Drag & Drop Functionality</h3>
+            <p>Click and hold on any client card, then drag it to a different pipeline stage. Release to update the client's status. The change saves automatically.</p>
+            
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 1rem;">Quick Action Buttons</h3>
+            <p><strong>Email Button:</strong> Instantly opens outreach page to send a message</p>
+            <p><strong>Call Button:</strong> Logs a quick call with prompts for outcome and notes - saves time vs manual logging</p>
+            
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 1rem;">Reading the Metrics</h3>
+            <ul style="margin-left: 2rem;">
+                <li><strong>Total Clients:</strong> Everyone in your pipeline</li>
+                <li><strong>Hot Clients:</strong> High urgency prospects (prioritize these)</li>
+                <li><strong>Potential Value:</strong> Combined profit scores × $100 (estimated opportunity)</li>
+                <li><strong>Deals Won:</strong> Number of closed deals</li>
+            </ul>
+
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 1rem;">Pipeline Stages Explained</h3>
+            <p><strong>New Lead:</strong> Just found, not contacted yet</p>
+            <p><strong>Contacted:</strong> Reached out but no response yet</p>
+            <p><strong>Qualified:</strong> They responded and are interested</p>
+            <p><strong>Proposal Sent:</strong> Sent pricing/proposal</p>
+            <p><strong>Negotiation:</strong> Discussing terms/pricing</p>
+            <p><strong>Won:</strong> Deal closed, client signed</p>
+            <p><strong>Lost:</strong> Not interested or went with competitor</p>
+        </div>
+    </div>
+
+    <div class="card" id="activity-search">
+        <h2 class="card-header"><i class="ph-bold ph-magnifying-glass"></i> Searching Activities</h2>
+        <div style="color: var(--text-secondary); line-height: 1.8;">
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 1rem;">Search by Keyword</h3>
+            <p>Type any word into the search box to find activities containing that term. Searches across business names, notes, outcomes, and activity types.</p>
+            
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 1rem;">Filter by Type</h3>
+            <p>Use the dropdown to show only specific activity types:</p>
+            <ul style="margin-left: 2rem;">
+                <li><strong>Calls:</strong> Phone call activities</li>
+                <li><strong>Emails:</strong> Email outreach logged</li>
+                <li><strong>Meetings:</strong> In-person or video meetings</li>
+                <li><strong>Notes:</strong> General notes and updates</li>
+                <li><strong>Intelligence:</strong> AI-generated research data</li>
+            </ul>
+
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 1rem;">Understanding Outcomes</h3>
+            <p><strong style="color: var(--success);">Green Badge:</strong> Positive outcomes (interested, scheduled meeting)</p>
+            <p><strong style="color: var(--warning);">Yellow Badge:</strong> Neutral outcomes (follow up later, not interested)</p>
+        </div>
+    </div>
+
+    <div class="card" id="sequences">
+        <h2 class="card-header"><i class="ph-bold ph-envelope-simple"></i> Email Sequences Guide</h2>
+        <div style="color: var(--text-secondary); line-height: 1.8;">
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 1rem;">Creating a Sequence</h3>
+            <p>1. Click "Create New Sequence"<br>
+            2. Give it a name (e.g., "5-Day Follow-Up Campaign")<br>
+            3. Add description (optional)<br>
+            4. Click "Edit Sequence" to add emails</p>
+            
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 1rem;">Adding Emails to Sequence</h3>
+            <p>1. Set Day Number (0 = immediate, 1 = next day, 3 = 3 days later)<br>
+            2. Write subject line<br>
+            3. Write email body (use variables: {{business_name}}, {{name}}, {{weakness}})<br>
+            4. Click "Add Email"</p>
+
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 1rem;">Monitoring Sequences</h3>
+            <p>Each sequence card shows:</p>
+            <ul style="margin-left: 2rem;">
+                <li><strong>Email Count Badge:</strong> How many emails in this sequence</li>
+                <li><strong>Emails Info:</strong> Number of email steps</li>
+                <li><strong>Clients Enrolled:</strong> How many active clients in this campaign</li>
+            </ul>
+
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 1rem;">Best Practices</h3>
+            <p>✅ Start with 3-5 emails per sequence<br>
+            ✅ Space them 2-3 days apart<br>
+            ✅ Each email should provide value, not just ask for meetings<br>
+            ✅ Test different sequences for different client types</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+<div class="task-item">
+    <div class="task-info">
+        <h3 class="task-title">
+            <span class="priority-{{ task.priority.lower() }}">●</span>
+            {{ task.title }}
+            {% if task.business_name %}
+            <span style="color: var(--text-secondary); font-size: 0.875rem;">• {{ task.business_name }}</span>
+            {% endif %}
+        </h3>
+        <p class="task-meta">
+            {% if task.due_date %}
+            <i class="ph ph-calendar"></i> {{ task.due_date }} •
+            {% endif %}
+            <span class="priority-{{ task.priority.lower() }}">{{ task.priority }} Priority</span>
+        </p>
+        {% if task.description %}
+        <p style="margin-top: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">{{ task.description }}</p>
+        {% endif %}
+    </div>
+    <div style="display: flex; gap: 0.5rem;">
+        {% if task.status != 'Completed' %}
+        <button onclick="updateTaskStatus({{ task.id }}, 'Completed')" class="btn btn-sm btn-success">
+            <i class="ph-bold ph-check"></i> Complete
+        </button>
+        {% else %}
+        <span style="color: var(--text-secondary); font-size: 0.875rem;">✓ Completed</span>
+        {% endif %}
+    </div>
+</div>

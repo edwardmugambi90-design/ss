@@ -1,0 +1,482 @@
+{% extends "base.html" %}
+
+{% block title %}Training - SalesHunter AI{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1 class="page-title"><i class="ph-bold ph-graduation-cap"></i> SalesHunter AI Complete Training</h1>
+        <p class="page-subtitle">Master every feature and land your first client in 72 hours</p>
+    </div>
+
+    <div class="card" style="background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; margin-bottom: 2rem;">
+        <h2 style="color: white; margin-bottom: 1rem;"><i class="ph-bold ph-target"></i> The 72-Hour Client Hunting Blueprint</h2>
+        <p style="opacity: 0.95; margin-bottom: 1.5rem;">SalesHunter AI is your complete client acquisition system. Follow this exact roadmap to land paying clients fast.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+            <div style="text-align: center; padding: 1rem; background: rgba(255,255,255,0.1); border-radius: 8px;">
+                <div style="font-size: 2rem; font-weight: 700;">Day 1</div>
+                <div style="opacity: 0.9; margin-top: 0.5rem;">Find & Research Clients</div>
+            </div>
+            <div style="text-align: center; padding: 1rem; background: rgba(255,255,255,0.1); border-radius: 8px;">
+                <div style="font-size: 2rem; font-weight: 700;">Day 2</div>
+                <div style="opacity: 0.9; margin-top: 0.5rem;">Pitch & Follow-up</div>
+            </div>
+            <div style="text-align: center; padding: 1rem; background: rgba(255,255,255,0.1); border-radius: 8px;">
+                <div style="font-size: 2rem; font-weight: 700;">Day 3</div>
+                <div style="opacity: 0.9; margin-top: 0.5rem;">Close Deals & Get Paid</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" style="background: var(--bg-light); border-left: 4px solid var(--primary);">
+        <h2 style="color: var(--primary);"><i class="ph-bold ph-info"></i> Platform Overview - What Each Feature Does</h2>
+        <p style="margin-bottom: 1.5rem;">SalesHunter AI has 11 powerful features. Here's what each one does and when to use it:</p>
+        
+        <div style="display: grid; gap: 1rem;">
+            <div style="background: white; padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border);">
+                <h4 style="color: var(--success); margin-bottom: 0.5rem;"><i class="ph-bold ph-magnifying-glass"></i> 1. Lead Hunter <span style="background: var(--success); color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.7rem; margin-left: 0.5rem;">AI-POWERED</span></h4>
+                <p style="margin-bottom: 0.5rem;"><strong>What it does:</strong> AI automatically scans Yellow Pages, Yelp, and Google Maps to find businesses matching your target niche and location - no manual research needed.</p>
+                <p style="color: var(--text-secondary); margin-bottom: 0.5rem;"><strong>When to use:</strong> Day 1 - Start every campaign here. AI does the prospecting in seconds.</p>
+                <p style="color: var(--primary);"><strong>Output:</strong> AI-ranked list of businesses with contact info, AI-calculated profit scores, and AI-identified weaknesses</p>
+            </div>
+
+            <div style="background: white; padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border);">
+                <h4 style="color: var(--primary); margin-bottom: 0.5rem;"><i class="ph-bold ph-chart-line-up"></i> 2. Lead Intel <span style="background: var(--primary); color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.7rem; margin-left: 0.5rem;">AI-POWERED</span></h4>
+                <p style="margin-bottom: 0.5rem;"><strong>What it does:</strong> AI generates detailed analysis reports for any business, automatically detecting what's costing them money (bad website, poor reviews, missing SEO, etc.).</p>
+                <p style="color: var(--text-secondary); margin-bottom: 0.5rem;"><strong>When to use:</strong> Day 1-2 - After finding clients, let AI analyze their problems in 30 seconds instead of researching manually for hours.</p>
+                <p style="color: var(--primary);"><strong>Output:</strong> AI-generated professional PDF report with weaknesses, lost revenue estimates, and recommended fixes</p>
+            </div>
+
+            <div style="background: white; padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border);">
+                <h4 style="color: var(--accent); margin-bottom: 0.5rem;"><i class="ph-bold ph-paper-plane-tilt"></i> 3. Pitch Generator <span style="background: var(--accent); color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.7rem; margin-left: 0.5rem;">AI-POWERED</span></h4>
+                <p style="margin-bottom: 0.5rem;"><strong>What it does:</strong> AI writes 100% personalized pitch messages mentioning each client's specific weakness and your solution - no copy/paste templates.</p>
+                <p style="color: var(--text-secondary); margin-bottom: 0.5rem;"><strong>When to use:</strong> Day 1-2 - After reviewing client data. Choose tone (friendly/expert/bold) and AI creates a unique pitch in 10 seconds.</p>
+                <p style="color: var(--primary);"><strong>Output:</strong> AI-written copy-paste ready email/DM that sounds like you wrote it personally</p>
+            </div>
+
+            <div style="background: white; padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border);">
+                <h4 style="color: var(--secondary); margin-bottom: 0.5rem;"><i class="ph-bold ph-kanban"></i> 4. Sales Pipeline <span style="background: var(--secondary); color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.7rem; margin-left: 0.5rem;">DRAG & DROP</span></h4>
+                <p style="margin-bottom: 0.5rem;"><strong>What it does:</strong> Visual kanban board with drag-and-drop cards. Move clients between stages (New Lead → Contacted → Qualified → Proposal Sent → Won). Quick action buttons for instant email/call logging. Real-time metrics dashboard.</p>
+                <p style="color: var(--text-secondary); margin-bottom: 0.5rem;"><strong>When to use:</strong> Days 2-3+ - Drag clients between stages as deals progress. Use quick action buttons to log activities instantly without leaving the pipeline.</p>
+                <p style="color: var(--primary);"><strong>Output:</strong> Visual dashboard showing total clients, hot leads, potential value, deals won, and full pipeline view</p>
+            </div>
+
+            <div style="background: white; padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border);">
+                <h4 style="color: var(--warning); margin-bottom: 0.5rem;"><i class="ph-bold ph-envelope-simple"></i> 5. Auto-Followup <span style="background: var(--warning); color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.7rem; margin-left: 0.5rem;">AI-POWERED</span></h4>
+                <p style="margin-bottom: 0.5rem;"><strong>What it does:</strong> Create automated email sequences (Day 1: intro, Day 3: reminder, Day 7: urgency). Shows email count per sequence. Tracks how many clients are enrolled. Set it once and AI handles follow-ups automatically.</p>
+                <p style="color: var(--text-secondary); margin-bottom: 0.5rem;"><strong>When to use:</strong> After closing first clients - Build sequences with multiple emails, assign clients, and let automation nurture leads while you focus on closing.</p>
+                <p style="color: var(--primary);"><strong>Output:</strong> Multi-step sequences with enrollment tracking showing exactly how many clients are being nurtured</p>
+            </div>
+
+            <div style="background: white; padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border);">
+                <h4 style="color: var(--success); margin-bottom: 0.5rem;"><i class="ph-bold ph-clock-counter-clockwise"></i> 6. Deal Activity <span style="background: var(--success); color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.7rem; margin-left: 0.5rem;">SEARCHABLE</span></h4>
+                <p style="margin-bottom: 0.5rem;"><strong>What it does:</strong> Logs every interaction with clients (calls, emails, meetings, notes). Search activities by keyword. Filter by type (Call/Email/Meeting). Outcome tracking with color-coded badges. Technical data automatically hidden in collapsible sections.</p>
+                <p style="color: var(--text-secondary); margin-bottom: 0.5rem;"><strong>When to use:</strong> Ongoing - Log quick calls from pipeline, track outcomes, search past conversations. Use filters to find specific types of activities instantly.</p>
+                <p style="color: var(--primary);"><strong>Output:</strong> Complete searchable history of all client interactions with timestamps and outcomes</p>
+            </div>
+
+            <div style="background: white; padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border);">
+                <h4 style="color: var(--danger); margin-bottom: 0.5rem;"><i class="ph-bold ph-check-square"></i> 7. Follow-Ups</h4>
+                <p style="margin-bottom: 0.5rem;"><strong>What it does:</strong> Creates to-do lists with deadlines (e.g., "Call John's Plumbing on Friday", "Send proposal to ABC Dental by 5pm").</p>
+                <p style="color: var(--text-secondary); margin-bottom: 0.5rem;"><strong>When to use:</strong> Days 2-3+ - Set reminders for follow-ups and never miss an opportunity.</p>
+                <p style="color: var(--primary);"><strong>Output:</strong> Organized task list with priorities and due dates</p>
+            </div>
+
+            <div style="background: white; padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border);">
+                <h4 style="color: var(--primary); margin-bottom: 0.5rem;"><i class="ph-bold ph-file-text"></i> 8. Proposals</h4>
+                <p style="margin-bottom: 0.5rem;"><strong>What it does:</strong> Creates professional service proposals with pricing, deliverables, timeline, and terms.</p>
+                <p style="color: var(--text-secondary); margin-bottom: 0.5rem;"><strong>When to use:</strong> Day 3 - After discovery calls when clients are interested. Send formal proposal to close the deal.</p>
+                <p style="color: var(--primary);"><strong>Output:</strong> Professional proposal document you can send to win the contract</p>
+            </div>
+
+            <div style="background: white; padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border);">
+                <h4 style="color: var(--accent); margin-bottom: 0.5rem;"><i class="ph-bold ph-calculator"></i> 9. ROI Builder</h4>
+                <p style="margin-bottom: 0.5rem;"><strong>What it does:</strong> Calculates ROI to show clients exactly how much money they're losing and how fast your solution pays for itself.</p>
+                <p style="color: var(--text-secondary); margin-bottom: 0.5rem;"><strong>When to use:</strong> Day 2-3 - During discovery calls to justify your pricing with hard numbers.</p>
+                <p style="color: var(--primary);"><strong>Output:</strong> ROI breakdown that makes buying easy (e.g., "Pay $2,000 now, gain $5,000/month")</p>
+            </div>
+
+            <div style="background: white; padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border);">
+                <h4 style="color: var(--success); margin-bottom: 0.5rem;"><i class="ph-bold ph-gift"></i> 10. Bonuses</h4>
+                <p style="margin-bottom: 0.5rem;"><strong>What it does:</strong> Provides downloadable templates, scripts, and resources (cold call scripts, pricing guides, contract templates).</p>
+                <p style="color: var(--text-secondary); margin-bottom: 0.5rem;"><strong>When to use:</strong> As needed - Download templates to speed up your sales process.</p>
+                <p style="color: var(--primary);"><strong>Output:</strong> Ready-to-use business documents and sales materials</p>
+            </div>
+
+            <div style="background: white; padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border);">
+                <h4 style="color: var(--warning); margin-bottom: 0.5rem;"><i class="ph-bold ph-question"></i> 11. Help Center</h4>
+                <p style="margin-bottom: 0.5rem;"><strong>What it does:</strong> FAQs, troubleshooting guides, and how-to articles for common questions.</p>
+                <p style="color: var(--text-secondary); margin-bottom: 0.5rem;"><strong>When to use:</strong> Anytime you're stuck or need clarification on a feature.</p>
+                <p style="color: var(--primary);"><strong>Output:</strong> Answers to your questions and technical support</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 class="card-header"><i class="ph-bold ph-number-circle-one"></i> Step 1: Finding Your First Clients (Day 1)</h2>
+        
+        <h3 style="color: var(--primary); margin-top: 1.5rem; margin-bottom: 1rem;">Choose Your Target Market</h3>
+        <p>Pick ONE business type to focus on. Don't spread yourself thin.</p>
+        <ul style="list-style: none; padding-left: 0; margin: 1rem 0;">
+            <li style="margin-bottom: 0.5rem;"><strong style="color: var(--success);">✓ GOOD:</strong> "Dentists in Chicago" - Specific and focused</li>
+            <li style="margin-bottom: 0.5rem;"><strong style="color: var(--danger);">✗ BAD:</strong> "All businesses everywhere" - Too vague</li>
+        </ul>
+
+        <div style="background: var(--bg-light); padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--primary); margin: 1.5rem 0;">
+            <strong>Pro Tip:</strong> Start with service businesses (plumbers, dentists, lawyers, restaurants). They have immediate pain points and money to spend.
+        </div>
+
+        <h3 style="color: var(--primary); margin-top: 1.5rem; margin-bottom: 1rem;">Using the "Lead Hunter" Feature (Step-by-Step)</h3>
+        <ol style="margin: 1rem 0; padding-left: 2rem;">
+            <li style="margin-bottom: 1rem;">
+                <strong>Click "Lead Hunter" in the left sidebar</strong>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">This is your AI-powered research tool that hunts down prospects for you</p>
+            </li>
+            <li style="margin-bottom: 1rem;">
+                <strong>Enter your search criteria:</strong>
+                <ul style="margin-top: 0.5rem; color: var(--text-secondary);">
+                    <li>Business Type: Type the niche you want (example: "Dentist" or "Plumber" or "Italian Restaurant")</li>
+                    <li>Location: Enter the city and state (example: "Chicago, IL" or "Miami, FL")</li>
+                </ul>
+            </li>
+            <li style="margin-bottom: 1rem;">
+                <strong>Click the "Lead Hunter" button</strong>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">SalesHunter AI will automatically scan Yellow Pages, Yelp, and Google Maps in seconds</p>
+            </li>
+            <li style="margin-bottom: 1rem;">
+                <strong>Wait for results (usually 30-60 seconds)</strong>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">The AI is analyzing each business for weaknesses and profit potential</p>
+            </li>
+            <li style="margin-bottom: 1rem;">
+                <strong>Review your results page</strong>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">You'll see a list of businesses ranked by profit potential with specific weaknesses identified</p>
+            </li>
+        </ol>
+
+        <h3 style="color: var(--primary); margin-top: 1.5rem; margin-bottom: 1rem;">Understanding the Results</h3>
+        <p>Each client card shows you critical intelligence:</p>
+        <ul style="margin: 1rem 0; padding-left: 2rem;">
+            <li><strong>Business Name:</strong> Company you'll pitch</li>
+            <li><strong>Profit Score (0-100):</strong> Higher = bigger opportunity. Focus on 70+ scores first</li>
+            <li><strong>Specific Weakness:</strong> What's costing them money (no website, 2.5-star reviews, outdated social media, etc.)</li>
+            <li><strong>Urgency Level:</strong> HIGH = they need help NOW (prioritize these!)</li>
+            <li><strong>Contact Info:</strong> Phone, website, email, address - everything you need to reach them</li>
+            <li><strong>Source:</strong> Where we found them (Yelp, Google Maps, Yellow Pages)</li>
+        </ul>
+
+        <div style="background: var(--warning); color: white; padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0;">
+            <strong><i class="ph-bold ph-warning"></i> Critical Success Factor:</strong> Focus on businesses with profit scores above 70 AND high urgency. These close 5x faster because they have obvious problems and motivation to fix them.
+        </div>
+
+        <h3 style="color: var(--primary); margin-top: 1.5rem; margin-bottom: 1rem;">What To Do Next</h3>
+        <p>After finding clients:</p>
+        <ol style="margin: 1rem 0; padding-left: 2rem;">
+            <li>Click "View Details" on your top 10 prospects (highest profit scores)</li>
+            <li>Go to "Lead Intel" to generate a detailed analysis for each</li>
+            <li>Save the best ones to your Sales Pipeline</li>
+            <li>Move to Step 2: Crafting Your Pitch</li>
+        </ol>
+    </div>
+
+    <div class="card">
+        <h2 class="card-header"><i class="ph-bold ph-number-circle-two"></i> Step 2: Crafting Your Pitch (Day 1-2)</h2>
+        
+        <h3 style="color: var(--primary); margin-top: 1.5rem; margin-bottom: 1rem;">The Perfect Pitch Formula</h3>
+        <p>Every winning pitch follows this structure:</p>
+
+        <div style="background: var(--bg-light); padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0;">
+            <p style="font-weight: 600; margin-bottom: 1rem;">Template:</p>
+            <p style="font-family: monospace; white-space: pre-wrap; line-height: 1.8;">Hi [Name],
+
+I was looking at [Business Type] businesses and came across [Business Name].
+
+I noticed [SPECIFIC WEAKNESS] - this is costing you approximately [$ AMOUNT] in lost revenue per month.
+
+I help businesses like yours fix this exact problem. My last client saw [RESULT] in just [TIMEFRAME].
+
+Would you be open to a quick 15-minute call this week to discuss?
+
+Best,
+[Your Name]
+[Your Phone]</p>
+        </div>
+
+        <h3 style="color: var(--primary); margin-top: 1.5rem; margin-bottom: 1rem;">Using the "Pitch Generator" Feature (Step-by-Step)</h3>
+        <ol style="margin: 1rem 0; padding-left: 2rem;">
+            <li style="margin-bottom: 1rem;">
+                <strong>Click "Pitch Generator" in the sidebar</strong>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">This AI writes personalized pitches for you</p>
+            </li>
+            <li style="margin-bottom: 1rem;">
+                <strong>Select a client from your list</strong>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">The AI will pull their specific weakness data</p>
+            </li>
+            <li style="margin-bottom: 1rem;">
+                <strong>Choose your tone:</strong>
+                <ul style="margin-top: 0.5rem; color: var(--text-secondary);">
+                    <li><strong>Friendly:</strong> Warm, conversational - best for restaurants, retail shops</li>
+                    <li><strong>Expert:</strong> Professional, data-driven - best for doctors, lawyers, accountants</li>
+                    <li><strong>Bold:</strong> Direct, urgent - best for struggling businesses with obvious problems</li>
+                </ul>
+            </li>
+            <li style="margin-bottom: 1rem;">
+                <strong>Click "Generate Message"</strong>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">AI creates a personalized pitch mentioning their specific weakness</p>
+            </li>
+            <li style="margin-bottom: 1rem;">
+                <strong>Copy the message and personalize it slightly</strong>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">Add one personal detail (saw their recent post, noticed their nice storefront, etc.)</p>
+            </li>
+            <li style="margin-bottom: 1rem;">
+                <strong>Send via email, LinkedIn DM, Facebook message, or text</strong>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">Whatever channel gets you to the decision maker fastest</p>
+            </li>
+        </ol>
+
+        <div style="background: var(--success); color: white; padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0;">
+            <strong><i class="ph-bold ph-lightbulb"></i> Winning Strategy:</strong> Send 10 pitches on Day 1, 10 more on Day 2. You only need 1-2 responses to land a client. It's a numbers game - most people quit after 5 pitches and wonder why they failed.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 class="card-header"><i class="ph-bold ph-number-circle-three"></i> Step 3: The Discovery Call (Day 2-3)</h2>
+        
+        <h3 style="color: var(--primary); margin-top: 1.5rem; margin-bottom: 1rem;">15-Minute Call Framework</h3>
+        <p style="margin-bottom: 1.5rem;">Use this exact structure on every call. It works.</p>
+        
+        <div style="margin: 1.5rem 0;">
+            <div style="background: var(--primary); color: white; padding: 1rem; border-radius: 8px 8px 0 0;">
+                <strong>Minutes 0-2: Opening</strong>
+            </div>
+            <div style="background: var(--bg-light); padding: 1.5rem; border-radius: 0 0 8px 8px;">
+                <p style="font-family: monospace;">"Hi [Name], thanks for taking my call. I know you're busy, so I'll keep this focused.</p>
+                <p style="font-family: monospace; margin-top: 1rem;">Before our call, I noticed [SPECIFIC WEAKNESS]. That's actually why I reached out.</p>
+                <p style="font-family: monospace; margin-top: 1rem;">Tell me - what are your current goals for growing [Business Name]?"</p>
+                <p style="color: var(--text-secondary); margin-top: 1rem; font-style: italic;">[LISTEN - Let them talk for 2-3 minutes. Take notes.]</p>
+            </div>
+        </div>
+
+        <div style="margin: 1.5rem 0;">
+            <div style="background: var(--secondary); color: white; padding: 1rem; border-radius: 8px 8px 0 0;">
+                <strong>Minutes 2-8: Discovery Questions</strong>
+            </div>
+            <div style="background: var(--bg-light); padding: 1.5rem; border-radius: 0 0 8px 8px;">
+                <p><strong>Ask these 5 questions in exact order:</strong></p>
+                <ol style="margin-top: 1rem; padding-left: 2rem;">
+                    <li style="margin-bottom: 0.75rem;">"How are you currently handling [area of weakness]?"</li>
+                    <li style="margin-bottom: 0.75rem;">"How's that working for you?" (Let them complain)</li>
+                    <li style="margin-bottom: 0.75rem;">"What have you tried in the past to fix this?"</li>
+                    <li style="margin-bottom: 0.75rem;">"If you could wave a magic wand and fix this perfectly, what would that look like?"</li>
+                    <li style="margin-bottom: 0.75rem;">"What's this costing you - in time, money, or lost opportunities?"</li>
+                </ol>
+                <p style="color: var(--text-secondary); margin-top: 1rem; font-style: italic;">Take detailed notes! Their answers tell you exactly how to close them later.</p>
+            </div>
+        </div>
+
+        <div style="margin: 1.5rem 0;">
+            <div style="background: var(--accent); color: white; padding: 1rem; border-radius: 8px 8px 0 0;">
+                <strong>Minutes 8-12: Present Solution & Price</strong>
+            </div>
+            <div style="background: var(--bg-light); padding: 1.5rem; border-radius: 0 0 8px 8px;">
+                <p style="font-family: monospace;">"Based on what you've shared, here's how I can help...</p>
+                <p style="font-family: monospace; margin-top: 1rem;">[Describe your solution in 2-3 sentences - use their words from discovery questions]</p>
+                <p style="font-family: monospace; margin-top: 1rem;">The investment is $[PRICE].</p>
+                <p style="font-family: monospace; margin-top: 1rem;">I know that might seem significant, but you just mentioned [WEAKNESS] is costing you [AMOUNT] per month. My solution pays for itself in [TIMEFRAME].</p>
+                <p style="font-family: monospace; margin-top: 1rem;">Does that make sense?"</p>
+                <p style="color: var(--text-secondary); margin-top: 1rem; font-style: italic;">[Pause and WAIT for them to respond. Don't talk first.]</p>
+            </div>
+        </div>
+
+        <div style="margin: 1.5rem 0;">
+            <div style="background: var(--success); color: white; padding: 1rem; border-radius: 8px 8px 0 0;">
+                <strong>Minutes 12-15: Close</strong>
+            </div>
+            <div style="background: var(--bg-light); padding: 1.5rem; border-radius: 0 0 8px 8px;">
+                <p><strong>If they say YES:</strong></p>
+                <p style="font-family: monospace; margin-top: 0.5rem;">"Fantastic! I'll send over the contract today. When would you like to start?"</p>
+                
+                <p style="margin-top: 1.5rem;"><strong>If they hesitate:</strong></p>
+                <p style="font-family: monospace; margin-top: 0.5rem;">"What's holding you back - is it the price, the timing, or something else?"</p>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem; font-style: italic;">[Address their specific objection - see Objection Playbook in Bonuses]</p>
+                
+                <p style="margin-top: 1.5rem;"><strong>If they need to "think about it":</strong></p>
+                <p style="font-family: monospace; margin-top: 0.5rem;">"I totally understand. What specifically would you like to think about? Maybe I can help clarify now."</p>
+            </div>
+        </div>
+
+        <div style="background: var(--primary); color: white; padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0;">
+            <strong><i class="ph-bold ph-check-circle"></i> Pro Tip:</strong> Use the "Follow-Ups" Feature to schedule follow-up calls 2 days later for anyone who says "maybe". Most deals close on the 2nd or 3rd conversation.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 class="card-header"><i class="ph-bold ph-number-circle-four"></i> Step 4: Pricing Your Services</h2>
+        
+        <h3 style="color: var(--primary); margin-top: 1.5rem; margin-bottom: 1rem;">Quick Pricing Framework</h3>
+        
+        <div style="display: grid; gap: 1rem; margin: 1.5rem 0;">
+            <div style="background: var(--bg-light); padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--success);">
+                <h4 style="margin: 0 0 0.5rem 0;">STARTER PACKAGE: $500-$1,200</h4>
+                <p style="color: var(--text-secondary); margin: 0;">Quick fixes - website audit, basic SEO, social media setup, 1-month support</p>
+                <p style="margin-top: 0.5rem;"><strong>Perfect for:</strong> Testing the waters, first-time clients, small businesses</p>
+                <p style="margin-top: 0.5rem;"><strong>Deliverables:</strong> 1-2 specific fixes, 30 days of support</p>
+            </div>
+
+            <div style="background: var(--bg-light); padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--primary);">
+                <h4 style="margin: 0 0 0.5rem 0;">GROWTH PACKAGE: $1,500-$3,000 ⭐ MOST POPULAR</h4>
+                <p style="color: var(--text-secondary); margin: 0;">Complete transformation - new website, SEO optimization, social media management, Google My Business setup, 3-month support</p>
+                <p style="margin-top: 0.5rem;"><strong>Perfect for:</strong> Most businesses, established companies ready to grow</p>
+                <p style="margin-top: 0.5rem;"><strong>Deliverables:</strong> 5-7 major improvements, 90 days of support</p>
+            </div>
+
+            <div style="background: var(--bg-light); padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--accent);">
+                <h4 style="margin: 0 0 0.5rem 0;">PREMIUM PACKAGE: $3,500-$5,000+</h4>
+                <p style="color: var(--text-secondary); margin: 0;">Full partnership - everything in Growth PLUS paid ads, reputation management, content creation, 6 months dedicated support</p>
+                <p style="margin-top: 0.5rem;"><strong>Perfect for:</strong> High-revenue businesses ($500K+/year), urgent needs, competitive markets</p>
+                <p style="margin-top: 0.5rem;"><strong>Deliverables:</strong> Complete digital overhaul, 180 days of dedicated support</p>
+            </div>
+        </div>
+
+        <div style="background: var(--primary); color: white; padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0;">
+            <strong><i class="ph-bold ph-chart-line"></i> Value-Based Pricing Secret:</strong>
+            <p style="margin-top: 0.5rem; opacity: 0.95;">Don't price by hours worked. Price by the value you create. If their weakness costs them $5,000/month in lost revenue and you charge $2,500 to fix it, they make their money back in 2 weeks. That's an easy "yes" decision.</p>
+        </div>
+
+        <h3 style="color: var(--primary); margin-top: 1.5rem; margin-bottom: 1rem;">Using the "ROI Builder" Feature</h3>
+        <ol style="margin: 1rem 0; padding-left: 2rem;">
+            <li>Click "ROI Builder" in the sidebar</li>
+            <li>Enter the client's current situation (revenue, problem, monthly cost of problem)</li>
+            <li>Enter your solution details (price, expected results, timeframe)</li>
+            <li>Click "Calculate ROI"</li>
+            <li>Show the client: "You're losing $X/month now. My $Y solution pays for itself in Z weeks."</li>
+        </ol>
+
+        <p style="margin-top: 1.5rem;"><strong>Download the Complete Pricing Guide from the Bonuses page for advanced pricing strategies and positioning tactics.</strong></p>
+    </div>
+
+    <div class="card">
+        <h2 class="card-header"><i class="ph-bold ph-trophy"></i> Step 5: Closing & Delivering</h2>
+        
+        <h3 style="color: var(--primary); margin-top: 1.5rem; margin-bottom: 1rem;">After They Say Yes</h3>
+        <ol style="margin: 1rem 0; padding-left: 2rem;">
+            <li style="margin-bottom: 1rem;">
+                <strong>Create Proposal in SalesHunter AI</strong>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">Click "Proposals" → "Create New" → Fill in service details, pricing, timeline, deliverables</p>
+            </li>
+            <li style="margin-bottom: 1rem;">
+                <strong>Send Contract Immediately (Same Day)</strong>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">Download proposal templates from Bonuses page or use a service like PandaDoc/HelloSign</p>
+            </li>
+            <li style="margin-bottom: 1rem;">
+                <strong>Collect 50% Payment Upfront</strong>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">Use Stripe, PayPal, Venmo, or Zelle - NEVER start work before getting paid</p>
+            </li>
+            <li style="margin-bottom: 1rem;">
+                <strong>Move Client to "Closed Won" in Sales Pipeline</strong>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">Track your victories and see your growing client base</p>
+            </li>
+            <li style="margin-bottom: 1rem;">
+                <strong>Deliver Fast & Exceed Expectations</strong>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">Speed = more referrals. Under-promise, over-deliver. Finish in 2 weeks when you said 4 weeks.</p>
+            </li>
+            <li style="margin-bottom: 1rem;">
+                <strong>Get a Testimonial/Review</strong>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">Video testimonials close future clients 3x faster. Ask right after delivering great results.</p>
+            </li>
+            <li style="margin-bottom: 1rem;">
+                <strong>Ask for Referrals</strong>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">"Who else do you know in [industry] that could benefit from this?"</p>
+            </li>
+            <li style="margin-bottom: 1rem;">
+                <strong>Set Up Auto-Followup for Future Clients</strong>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">Now that you've closed one deal, automate your follow-ups using "Auto-Followup" Feature</p>
+            </li>
+        </ol>
+    </div>
+
+    <div class="card" style="background: linear-gradient(135deg, var(--danger), var(--warning)); color: white;">
+        <h2 style="color: white; margin-bottom: 1rem;"><i class="ph-bold ph-warning-circle"></i> 7 Deadly Mistakes to Avoid</h2>
+        <ul style="list-style: none; padding-left: 0; margin: 0;">
+            <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                <i class="ph-bold ph-x" style="position: absolute; left: 0; top: 0;"></i>
+                <strong>Pitching everyone:</strong> Focus on ONE niche for 2 weeks before expanding. Riches are in the niches.
+            </li>
+            <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                <i class="ph-bold ph-x" style="position: absolute; left: 0; top: 0;"></i>
+                <strong>Generic pitches:</strong> Always mention their SPECIFIC weakness. "I help businesses" is weak. "I noticed your 2.3-star Yelp rating is costing you $3K/month" is powerful.
+            </li>
+            <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                <i class="ph-bold ph-x" style="position: absolute; left: 0; top: 0;"></i>
+                <strong>Pricing too low:</strong> $500 minimum for any project. You're solving real problems worth thousands. Don't undersell yourself.
+            </li>
+            <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                <i class="ph-bold ph-x" style="position: absolute; left: 0; top: 0;"></i>
+                <strong>Working before payment:</strong> Always collect 50% upfront minimum. No exceptions. Protect your time.
+            </li>
+            <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                <i class="ph-bold ph-x" style="position: absolute; left: 0; top: 0;"></i>
+                <strong>Giving up too fast:</strong> Most people quit after 5 pitches. Winners send 20+. Your first "yes" is coming - keep going.
+            </li>
+            <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                <i class="ph-bold ph-x" style="position: absolute; left: 0; top: 0;"></i>
+                <strong>Not following up:</strong> 80% of sales happen after the 3rd follow-up. Use Follow-Ups to never miss a follow-up.
+            </li>
+            <li style="padding-left: 1.5rem; position: relative;">
+                <i class="ph-bold ph-x" style="position: absolute; left: 0; top: 0;"></i>
+                <strong>Ignoring the data:</strong> SalesHunter AI shows you profit scores and urgency levels for a reason. High-score + high-urgency = easy money. Start there.
+            </li>
+        </ul>
+    </div>
+
+    <div class="card" style="background: linear-gradient(135deg, var(--success), var(--primary)); color: white;">
+        <h2 style="color: white; text-align: center; margin-bottom: 1rem;"><i class="ph-bold ph-rocket-launch"></i> Your 72-Hour Action Plan</h2>
+        <p style="text-align: center; opacity: 0.95; margin-bottom: 2rem;">Follow this exact schedule to land your first paying client:</p>
+        
+        <div style="display: grid; gap: 1.5rem; margin-top: 1.5rem;">
+            <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 8px;">
+                <h3 style="color: white; margin: 0 0 1rem 0;">DAY 1 (TODAY) - HUNTING PHASE</h3>
+                <ul style="margin: 0; padding-left: 1.5rem;">
+                    <li>Morning: Pick your niche (dentists, plumbers, restaurants, etc.)</li>
+                    <li>10am: Run 3 client hunts in "Lead Hunter" Feature</li>
+                    <li>11am: Generate AI reports for top 10 prospects</li>
+                    <li>2pm: Send 10 personalized pitches using "Pitch Generator" (mix of email, DMs, calls)</li>
+                    <li>4pm: Add all contacted clients to "Sales Pipeline" in "Contacted" stage</li>
+                    <li>5pm: Set tasks for tomorrow's follow-ups in "Follow-Ups"</li>
+                </ul>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 8px;">
+                <h3 style="color: white; margin: 0 0 1rem 0;">DAY 2 - FOLLOW-UP & PITCH PHASE</h3>
+                <ul style="margin: 0; padding-left: 1.5rem;">
+                    <li>Morning: Follow up with Day 1 contacts (call or email)</li>
+                    <li>10am: Send 10 MORE pitches to NEW clients</li>
+                    <li>Afternoon: Book discovery calls with interested businesses (aim for 2-3 calls)</li>
+                    <li>3pm: Run discovery calls using 15-minute framework from Step 3</li>
+                    <li>Evening: Create proposals for anyone interested using "Proposals" feature</li>
+                    <li>Night: Prepare for tomorrow's closing calls</li>
+                </ul>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 8px;">
+                <h3 style="color: white; margin: 0 0 1rem 0;">DAY 3 - CLOSING PHASE</h3>
+                <ul style="margin: 0; padding-left: 1.5rem;">
+                    <li>Morning: Follow up with anyone who received proposals</li>
+                    <li>10am: Run follow-up calls to answer questions and close deals</li>
+                    <li>Noon: Send contracts to anyone who says "yes"</li>
+                    <li>2pm: Collect 50% deposits via Stripe/PayPal/Venmo</li>
+                    <li>3pm: Move closed clients to "Closed Won" in Sales Pipeline</li>
+                    <li>4pm: Celebrate your first client! 🎉</li>
+                    <li>5pm: Ask for referrals and start the cycle again</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.2);">
+            <h3 style="color: white; margin-bottom: 1rem;">The clock is ticking. Day 1 starts NOW.</h3>
+            <a href="{{ url_for('find_clients') }}" class="btn" style="background: white; color: var(--primary); font-size: 1.25rem; padding: 1rem 2rem; text-decoration: none; display: inline-block;">
+                <i class="ph-bold ph-lightning"></i> Hunt Your First Client Now
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

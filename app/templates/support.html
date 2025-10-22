@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Support - SalesHunter AI{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1 class="page-title"><i class="ph-bold ph-lifebuoy"></i> Support & Help</h1>
+        <p class="page-subtitle">We're here to help you succeed</p>
+    </div>
+
+    <div class="card">
+        <h2 class="card-header"><i class="ph-bold ph-question"></i> Frequently Asked Questions</h2>
+        
+        <div style="margin-top: 1.5rem;">
+            <details style="margin-bottom: 1rem; padding: 1rem; background: var(--bg-light); border-radius: 8px;">
+                <summary style="cursor: pointer; font-weight: 600;">How does the AI find clients?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">
+                    Our AI scans Yellow Pages, Yelp, and Google Maps to find businesses in your target niche and location. 
+                    It then analyzes their online presence, reviews, ratings, and website quality to identify specific weaknesses you can help fix.
+                </p>
+            </details>
+            
+            <details style="margin-bottom: 1rem; padding: 1rem; background: var(--bg-light); border-radius: 8px;">
+                <summary style="cursor: pointer; font-weight: 600;">What is the Profit Score?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">
+                    The Profit Score (0-100) estimates the potential ROI if you land this client. It's calculated based on 
+                    the severity of their pain points, their current rating, review count, response rate, and market position. Higher scores mean bigger opportunities.
+                </p>
+            </details>
+            
+            <details style="margin-bottom: 1rem; padding: 1rem; background: var(--bg-light); border-radius: 8px;">
+                <summary style="cursor: pointer; font-weight: 600;">How do I use the Outreach Generator?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">
+                    Select a client, choose your tone (Friendly, Expert, or Bold), and let AI generate a personalized message. 
+                    You can create both email pitches and direct messages. Copy the message and send it to your client!
+                </p>
+            </details>
+            
+            <details style="margin-bottom: 1rem; padding: 1rem; background: var(--bg-light); border-radius: 8px;">
+                <summary style="cursor: pointer; font-weight: 600;">Can I export my clients?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">
+                    Yes! On the Results page, click the "Download CSV" button to export all your clients with their complete information.
+                </p>
+            </details>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 class="card-header"><i class="ph-bold ph-envelope-simple"></i> Contact Support</h2>
+        
+        <div style="background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(0, 78, 137, 0.1)); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; text-align: center;">
+            <p style="font-size: 1.125rem; margin-bottom: 0.5rem; font-weight: 600;">Direct Support Email</p>
+            <a href="mailto:growthfusioncapital@gmail.com" style="color: var(--primary); font-size: 1.25rem; font-weight: 700; text-decoration: none;">
+                <i class="ph-bold ph-envelope"></i> growthfusioncapital@gmail.com
+            </a>
+            <p style="color: var(--text-secondary); margin-top: 1rem; font-size: 0.875rem;">
+                We typically respond within 24 hours (usually much faster!)
+            </p>
+        </div>
+        
+        <form id="supportForm">
+            <div class="form-group">
+                <label class="form-label">Your Name</label>
+                <input type="text" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Message</label>
+                <textarea class="form-control" rows="5" required></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">
+                <i class="ph-bold ph-paper-plane-tilt"></i> Send Message
+            </button>
+        </form>
+    </div>
+
+    <div class="card" style="text-align: center; background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(0, 78, 137, 0.1));">
+        <h3 style="margin-bottom: 1rem;"><i class="ph-bold ph-users-three"></i> Join Our Community</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+            Connect with other users, share tips, and get instant support
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center;">
+            <a href="#" class="btn btn-secondary">
+                <i class="ph-bold ph-telegram-logo"></i> Join Telegram
+            </a>
+            <a href="#" class="btn btn-secondary">
+                <i class="ph-bold ph-discord-logo"></i> Join Discord
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('supportForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert('Thank you for contacting us! We will respond within 24 hours.');
+    this.reset();
+});
+</script>
+{% endblock %}

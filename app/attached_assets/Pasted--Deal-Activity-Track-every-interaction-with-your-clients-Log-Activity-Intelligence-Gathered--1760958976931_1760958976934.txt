@@ -1,0 +1,15 @@
+ Deal Activity
+Track every interaction with your clients
+
+ Log Activity
+ Intelligence Gathered
+Tulsa, OK Professional Salon • 2025-10-20 07:27:30
+
+Success
+{"tech_stack": {"cms": "Unknown", "has_ssl": false, "has_chat": false, "has_booking": false, "has_analytics": false, "mobile_friendly": false, "page_load_estimate": "Unknown", "meta_description": false, "schema_markup": false, "technologies_found": [], "missing_critical_tools": ["Professional Website", "SSL Certificate", "Mobile Optimization", "Booking System", "Live Chat"]}, "decision_maker": {"found": false, "owner_name": "", "title": "", "email": "", "linkedin_url": "", "phone": "", "source": "", "confidence": "Low"}, "roi_data": {"monthly_revenue_loss": 46800, "annual_loss": 561600, "breakdown": [{"issue": "No Professional Website", "loss": 24000, "formula": "200 monthly searches \u00d7 60% bounce rate \u00d7 $200 value"}, {"issue": "Weak Social Media Presence", "loss": 14000, "formula": "80 lost social referrals/month \u00d7 $175 avg value"}, {"issue": "No Online Booking System", "loss": 8800, "formula": "40 abandoned bookings/month \u00d7 $220 avg appointment value"}], "formula_transparency": ["No Website: Estimated 200 people search for 'Tulsa, OK Professional Salon' monthly \u2192 60% go to competitors with websites"], "confidence": "Medium"}, "competitors": []}
+
+ Intelligence Gathered
+Tulsa, OK Professional Salon • 2025-10-20 07:27:27
+
+Success
+{"tech_stack": {"cms": "Unknown", "has_ssl": false, "has_chat": false, "has_booking": false, "has_analytics": false, "mobile_friendly": false, "page_load_estimate": "Unknown", "meta_description": false, "schema_markup": false, "technologies_found": [], "missing_critical_tools": ["Professional Website", "SSL Certificate", "Mobile Optimization", "Booking System", "Live Chat"]}, "decision_maker": {"found": false, "owner_name": "", "title": "", "email": "", "linkedin_url": "", "phone": "", "source": "", "confidence": "Low"}, "roi_data": {"monthly_revenue_loss": 46800, "annual_loss": 561600, "breakdown": [{"issue": "No Professional Website", "loss": 24000, "formula": "200 monthly searches \u00d7 60% bounce rate \u00d7 $200 value"}, {"issue": "Weak Social Media Presence", "loss": 14000, "formula": "80 lost social referrals/month \u00d7 $175 avg value"}, {"issue": "No Online Booking System", "loss": 8800, "formula": "40 abandoned bookings/month \u00d7 $220 avg appointment value"}], "formula_transparency": ["No Website: Estimated 200 people search for 'Tulsa, OK Professional Salon' monthly \u2192 60% go to competitors with websites"], "confidence": "Medium"}, "competitors": []}

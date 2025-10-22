@@ -1,0 +1,381 @@
+{% extends "base.html" %}
+
+{% block title %}Search Results - SalesHunter AI{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1 class="page-title"><i class="ph-bold ph-trophy"></i> Top Clients Found</h1>
+        <p class="page-subtitle">{{ search['business_type'] }} in {{ search['location'] }}</p>
+    </div>
+
+    <div style="margin-bottom: 2rem;">
+        <a href="{{ url_for('find_clients') }}" class="btn btn-outline">
+            <i class="ph-bold ph-magnifying-glass"></i> Hunt More Clients
+        </a>
+        <a href="{{ url_for('download_csv', search_id=search['id']) }}" class="btn btn-secondary">
+            <i class="ph-bold ph-download-simple"></i> Download CSV
+        </a>
+    </div>
+
+    {% for client in clients %}
+    <div class="card" style="margin-bottom: 2rem; border-left: 5px solid {% if client['profit_score'] >= 60 %}var(--danger){% elif client['profit_score'] >= 40 %}var(--warning){% else %}var(--primary){% endif %};">
+        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+            <div style="flex: 1; min-width: 250px;">
+                <h2 style="font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-primary);">
+                    {{ client['business_name'] }}
+                </h2>
+                <div style="color: var(--text-secondary); margin-bottom: 0.75rem;">
+                    <i class="ph ph-map-pin"></i> {{ client['address'] }}
+                </div>
+                <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                    {% if client['rating'] > 0 %}
+                    <span class="rating"><i class="ph-bold ph-star"></i> {{ client['rating'] }}</span>
+                    {% endif %}
+                    <span class="badge badge-{{ client['urgency']|lower }}">
+                        {{ client['urgency'] }} Priority
+                        {% if client['urgency'] == 'High' %}<i class="ph-bold ph-fire"></i>{% endif %}
+                    </span>
+                    <span style="color: var(--text-secondary); font-size: 0.875rem;">{{ client['source'] }}</span>
+                </div>
+            </div>
+            <div style="text-align: right; padding: 1rem; background: linear-gradient(135deg, {% if client['profit_score'] >= 60 %}var(--danger){% elif client['profit_score'] >= 40 %}var(--warning){% else %}var(--primary){% endif %} 0%, rgba(0,0,0,0.1) 100%); border-radius: 12px;">
+                <div style="font-size: 2.5rem; font-weight: 800; color: white; margin-bottom: 0.25rem;">{{ client['profit_score'] }}</div>
+                <div style="color: rgba(255,255,255,0.9); font-size: 0.875rem; font-weight: 600;">OPPORTUNITY SCORE</div>
+            </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, rgba(255, 107, 53, 0.15) 0%, rgba(247, 127, 0, 0.1) 100%); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; border-left: 4px solid var(--primary);">
+            <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; color: var(--primary);">
+                <i class="ph-bold ph-target"></i> Main Opportunity
+            </h3>
+            <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-primary); margin-bottom: 0;">
+                {{ client['weakness'] }}
+            </p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+            <div style="background: var(--bg-light); padding: 1.25rem; border-radius: 12px;">
+                <div style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.75rem; font-weight: 600;">CONTACT</div>
+                {% if client['phone'] %}
+                <div style="margin-bottom: 0.5rem; color: var(--text-primary);"><i class="ph ph-phone"></i> {{ client['phone'] }}</div>
+                {% endif %}
+                {% if client['email'] %}
+                <div style="margin-bottom: 0.5rem; color: var(--text-primary);"><i class="ph ph-envelope"></i> {{ client['email'] }}</div>
+                {% endif %}
+                {% if client['website'] %}
+                <div><a href="{{ client['website'] }}" target="_blank" style="color: var(--accent); text-decoration: none;"><i class="ph ph-globe"></i> Visit Website</a></div>
+                {% else %}
+                <div style="color: var(--danger); font-weight: 600;"><i class="ph ph-warning"></i> No Website</div>
+                {% endif %}
+            </div>
+            
+            {% if client.get('decision_maker', {}).get('found') %}
+            <div style="background: linear-gradient(135deg, rgba(6, 214, 160, 0.1) 0%, rgba(6, 214, 160, 0.2) 100%); padding: 1.25rem; border-radius: 12px; border: 2px solid var(--success);">
+                <div style="font-size: 0.875rem; color: var(--success); font-weight: 700; margin-bottom: 0.75rem;">
+                    <i class="ph-bold ph-user-circle"></i> DECISION MAKER FOUND
+                </div>
+                <div style="font-weight: 700; font-size: 1.1rem; margin-bottom: 0.25rem;">{{ client['decision_maker']['owner_name'] }}</div>
+                <div style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 0.5rem;">{{ client['decision_maker'].get('title', 'Owner') }}</div>
+                {% if client['decision_maker'].get('email') %}
+                <div style="font-size: 0.875rem; margin-bottom: 0.25rem;"><i class="ph ph-envelope"></i> {{ client['decision_maker']['email'] }}</div>
+                {% endif %}
+                {% if client['decision_maker'].get('linkedin_url') %}
+                <div style="font-size: 0.875rem;"><a href="{{ client['decision_maker']['linkedin_url'] }}" target="_blank" style="color: var(--success);"><i class="ph-bold ph-linkedin-logo"></i> LinkedIn Profile</a></div>
+                {% endif %}
+                <div style="margin-top: 0.5rem; padding: 0.5rem; background: rgba(6, 214, 160, 0.15); border-radius: 6px; font-size: 0.75rem;">
+                    <i class="ph-bold ph-check-circle"></i> Confidence: {{ client['decision_maker'].get('confidence', 'Medium') }}
+                </div>
+            </div>
+            {% endif %}
+            
+            {% if client.get('tech_stack', {}).get('cms') != 'Unknown' or client.get('tech_stack', {}).get('missing_critical_tools') %}
+            <div style="background: var(--bg-light); padding: 1.25rem; border-radius: 12px;">
+                <div style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.5rem;">TECH STACK</div>
+                {% if client['tech_stack'].get('cms') != 'Unknown' %}
+                <div style="margin-bottom: 0.5rem;"><i class="ph ph-code"></i> {{ client['tech_stack']['cms'] }}</div>
+                {% endif %}
+                {% if client['tech_stack'].get('page_load_estimate') %}
+                <div style="margin-bottom: 0.5rem;"><i class="ph ph-clock"></i> Load: {{ client['tech_stack']['page_load_estimate'] }}</div>
+                {% endif %}
+                {% if client['tech_stack'].get('missing_critical_tools') and client['tech_stack']['missing_critical_tools']|length > 0 %}
+                <div style="font-size: 0.75rem; color: var(--danger); margin-top: 0.5rem;">
+                    <i class="ph-bold ph-warning"></i> Missing {{ client['tech_stack']['missing_critical_tools']|length }} critical tools
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+
+        <details style="margin-bottom: 1.5rem;">
+            <summary style="cursor: pointer; font-size: 1.1rem; font-weight: 600; padding: 1.25rem; background: var(--bg-card); border: 2px solid var(--border); border-radius: 12px; user-select: none; display: flex; align-items: center; gap: 0.75rem; transition: all 0.2s;">
+                <i class="ph-bold ph-eye"></i> <span>View Detailed Analysis</span> <span style="margin-left: auto; color: var(--text-muted); font-size: 0.875rem;">(Click to expand)</span>
+            </summary>
+            <div style="padding: 2rem 1.5rem; background: var(--bg-card); border: 2px solid var(--border); border-top: none; border-radius: 0 0 12px 12px; margin-top: 2px;">
+                
+                {% if client.get('real_findings') and client['real_findings']|length > 0 %}
+                <div style="margin-bottom: 2rem; padding: 1.5rem; background: rgba(231, 76, 60, 0.08); border-radius: 12px; border-left: 4px solid var(--danger);">
+                    <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 1.25rem; color: var(--danger);">
+                        <i class="ph-bold ph-magnifying-glass"></i> What We Found Online
+                    </h3>
+                    {% for finding in client['real_findings'] %}
+                    <div style="background: var(--bg-light); padding: 1.5rem; border-radius: 10px; margin-bottom: 1rem; border-left: 4px solid {% if finding['severity'] == 'Critical' %}var(--danger){% elif finding['severity'] == 'High' %}var(--warning){% else %}var(--primary){% endif %};">
+                        <div style="display: flex; justify-content: between; align-items: start; margin-bottom: 0.75rem; gap: 1rem;">
+                            <div style="flex: 1;">
+                                <div style="font-weight: 700; color: var(--danger); text-transform: uppercase; font-size: 0.875rem; margin-bottom: 0.75rem;">
+                                    {{ finding['severity'] }} - {{ finding['type'] }}
+                                </div>
+                                <div style="font-size: 1.1rem; color: var(--text-primary); margin-bottom: 0.75rem; font-style: italic; line-height: 1.8;">
+                                    "{{ finding['quote'] }}"
+                                </div>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; padding-top: 0.75rem; border-top: 1px solid var(--border);">
+                            {% if finding.get('source_url') %}
+                            <a href="{{ finding['source_url'] }}" target="_blank" style="color: var(--accent); font-size: 0.875rem; text-decoration: none; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="ph-bold ph-link"></i> Verify Source
+                            </a>
+                            {% endif %}
+                            {% if finding.get('verification_status') %}
+                            <span style="padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem; font-weight: 600; {% if finding['verification_status'] == 'verified' %}background: var(--success); color: white;{% else %}background: var(--warning); color: var(--bg-dark);{% endif %}">
+                                {% if finding['verification_status'] == 'verified' %}<i class="ph-bold ph-check"></i> Verified from Page{% else %}Search Result{% endif %}
+                            </span>
+                            {% endif %}
+                            {% if finding.get('source_domain') %}
+                            <span style="color: var(--text-secondary); font-size: 0.875rem;">
+                                <i class="ph ph-globe"></i> {{ finding['source_domain'] }}
+                            </span>
+                            {% endif %}
+                            {% if finding.get('found_date') %}
+                            <span style="color: var(--text-muted); font-size: 0.875rem;">
+                                <i class="ph ph-calendar"></i> {{ finding['found_date'] }}
+                            </span>
+                            {% endif %}
+                        </div>
+                        <div style="background: rgba(255, 107, 53, 0.1); padding: 0.75rem; border-radius: 8px; margin-top: 0.75rem;">
+                            <strong style="color: var(--primary);"><i class="ph-bold ph-currency-dollar"></i> Opportunity:</strong> {{ finding['opportunity'] }}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 1.25rem; color: var(--primary);">
+                        <i class="ph-bold ph-warning"></i> All Weaknesses Summary
+                    </h3>
+                    {% if client['weakness'] and ' | ' in client['weakness'] %}
+                        {% set all_weaknesses = client['weakness'].split(' | ') %}
+                        <ul style="list-style: none; padding: 0;">
+                            {% for weakness in all_weaknesses %}
+                            <li style="padding: 1rem; background: rgba(255, 107, 53, 0.1); border-left: 4px solid var(--primary); margin-bottom: 0.75rem; border-radius: 6px; font-size: 1rem; line-height: 1.6;">
+                                <i class="ph-bold ph-x-circle" style="color: var(--danger);"></i> {{ weakness }}
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <div style="padding: 1.25rem; background: rgba(255, 107, 53, 0.1); border-left: 4px solid var(--primary); border-radius: 6px; font-size: 1rem; line-height: 1.6;">
+                            <i class="ph-bold ph-x-circle" style="color: var(--danger);"></i> {{ client['weakness'] }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                {% if client.get('score_breakdown') and client['score_breakdown']|length > 0 %}
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; color: var(--primary);">
+                        <i class="ph-bold ph-calculator"></i> Opportunity Score Breakdown (How We Calculated {{ client['profit_score'] }}/100)
+                    </h3>
+                    <div style="background: var(--bg-light); padding: 1.5rem; border-radius: 12px; border: 2px solid var(--primary);">
+                        <div style="background: linear-gradient(135deg, var(--primary) 0%, rgba(247, 127, 0, 0.8) 100%); padding: 1.25rem; border-radius: 10px; color: white; margin-bottom: 1.5rem; text-align: center;">
+                            <div style="font-size: 3rem; font-weight: 900; margin-bottom: 0.5rem;">{{ client['profit_score'] }}</div>
+                            <div style="opacity: 0.95; font-size: 1.1rem; font-weight: 600;">TOTAL OPPORTUNITY SCORE</div>
+                            <div style="opacity: 0.85; font-size: 0.875rem; margin-top: 0.5rem;">Sum of all weakness impact points</div>
+                        </div>
+                        
+                        {% for item in client['score_breakdown'] %}
+                        <div style="padding: 1.25rem; background: {% if item['severity'] == 'Critical' %}rgba(231, 76, 60, 0.08){% elif item['severity'] == 'High' %}rgba(255, 107, 53, 0.08){% else %}rgba(255, 193, 7, 0.08){% endif %}; border-left: 5px solid {% if item['severity'] == 'Critical' %}var(--danger){% elif item['severity'] == 'High' %}var(--primary){% else %}var(--warning){% endif %}; margin-bottom: 1rem; border-radius: 8px;">
+                            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.75rem; gap: 1rem; flex-wrap: wrap;">
+                                <div style="flex: 1;">
+                                    <span style="padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; {% if item['severity'] == 'Critical' %}background: var(--danger); color: white;{% elif item['severity'] == 'High' %}background: var(--primary); color: white;{% else %}background: var(--warning); color: var(--bg-dark);{% endif %}">
+                                        {{ item['severity'] }}
+                                    </span>
+                                    <div style="font-weight: 700; color: var(--text-primary); margin-top: 0.5rem; font-size: 1.05rem;">
+                                        {{ item['factor'] }}
+                                    </div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div style="font-size: 2.25rem; font-weight: 900; color: {% if item['severity'] == 'Critical' %}var(--danger){% elif item['severity'] == 'High' %}var(--primary){% else %}var(--warning){% endif %};">
+                                        +{{ item['points'] }}
+                                    </div>
+                                    <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">POINTS</div>
+                                </div>
+                            </div>
+                            <div style="font-size: 1rem; color: var(--text-primary); line-height: 1.8; padding: 1rem; background: rgba(26, 31, 58, 0.6); border-radius: 6px;">
+                                <i class="ph-bold ph-info"></i> <strong style="color: var(--primary);">Why this matters:</strong> {{ item['explanation'] }}
+                            </div>
+                        </div>
+                        {% endfor %}
+                        
+                        <div style="background: linear-gradient(135deg, rgba(6, 214, 160, 0.15) 0%, rgba(6, 214, 160, 0.25) 100%); padding: 1.25rem; border-radius: 10px; margin-top: 1.5rem; border-left: 5px solid var(--success);">
+                            <div style="font-weight: 700; margin-bottom: 0.75rem; color: var(--success); font-size: 1.05rem;">
+                                <i class="ph-bold ph-lightbulb"></i> How Our Scoring System Works:
+                            </div>
+                            <ul style="list-style: none; padding: 0; margin: 0;">
+                                <li style="font-size: 0.875rem; color: var(--text-primary); margin-bottom: 0.5rem; padding-left: 1.5rem; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--success);">✓</span> Each weakness is scored based on real business impact data
+                                </li>
+                                <li style="font-size: 0.875rem; color: var(--text-primary); margin-bottom: 0.5rem; padding-left: 1.5rem; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--success);">✓</span> Critical issues (30-35 pts) = immediate revenue threats
+                                </li>
+                                <li style="font-size: 0.875rem; color: var(--text-primary); margin-bottom: 0.5rem; padding-left: 1.5rem; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--success);">✓</span> High issues (20-25 pts) = significant opportunity gaps
+                                </li>
+                                <li style="font-size: 0.875rem; color: var(--text-primary); margin-bottom: 0.5rem; padding-left: 1.5rem; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--success);">✓</span> Medium issues (12-18 pts) = competitive disadvantages
+                                </li>
+                                <li style="font-size: 0.875rem; color: var(--text-primary); padding-left: 1.5rem; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--success);">✓</span> Total score (max 100) = overall sales opportunity potential
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if client.get('roi_intelligence', {}).get('monthly_revenue_loss', 0) > 0 %}
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; color: var(--danger);">
+                        <i class="ph-bold ph-currency-dollar-simple"></i> Potential Revenue Impact
+                    </h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;">
+                        <div style="background: linear-gradient(135deg, var(--danger) 0%, #E63946 100%); padding: 1.5rem; border-radius: 12px; color: white; text-align: center;">
+                            <div style="font-size: 2.25rem; font-weight: 800; margin-bottom: 0.5rem;">${{ "{:,}".format(client['roi_intelligence']['monthly_revenue_loss']) }}</div>
+                            <div style="opacity: 0.9;">Losing Per Month</div>
+                        </div>
+                        <div style="background: linear-gradient(135deg, #FF6B35 0%, var(--primary) 100%); padding: 1.5rem; border-radius: 12px; color: white; text-align: center;">
+                            <div style="font-size: 2.25rem; font-weight: 800; margin-bottom: 0.5rem;">${{ "{:,}".format(client['roi_intelligence']['annual_loss']) }}</div>
+                            <div style="opacity: 0.9;">Annual Loss</div>
+                        </div>
+                        <div style="background: linear-gradient(135deg, var(--success) 0%, #05B488 100%); padding: 1.5rem; border-radius: 12px; color: white; text-align: center;">
+                            <div style="font-size: 2.25rem; font-weight: 800; margin-bottom: 0.5rem;">{{ client['roi_intelligence'].get('confidence', 'Medium') }}</div>
+                            <div style="opacity: 0.9;">Confidence Level</div>
+                        </div>
+                    </div>
+                    
+                    <div style="background: white; padding: 1.5rem; border-radius: 12px; border: 2px solid var(--danger);">
+                        <h4 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; color: var(--danger);">
+                            <i class="ph-bold ph-calculator"></i> Revenue Loss Breakdown (How We Calculated This):
+                        </h4>
+                        {% for item in client['roi_intelligence'].get('breakdown', []) %}
+                        <div style="padding: 1rem; background: rgba(255, 107, 53, 0.05); border-left: 4px solid var(--primary); margin-bottom: 1rem; border-radius: 6px;">
+                            <div style="font-weight: 700; color: var(--danger); margin-bottom: 0.5rem;">
+                                {{ item['issue'] }}
+                            </div>
+                            <div style="font-size: 1.25rem; font-weight: 800; color: var(--danger); margin-bottom: 0.5rem;">
+                                -${{ "{:,}".format(item['loss']) }}/month
+                            </div>
+                            <div style="font-size: 0.875rem; color: var(--text-secondary); font-family: monospace; background: rgba(0,0,0,0.05); padding: 0.5rem; border-radius: 4px;">
+                                <i class="ph ph-function"></i> Formula: {{ item['formula'] }}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    {% if client['roi_intelligence'].get('formula_transparency') %}
+                    <div style="background: rgba(6, 214, 160, 0.1); padding: 1rem; border-radius: 8px; margin-top: 1rem; border-left: 4px solid var(--success);">
+                        <div style="font-weight: 700; margin-bottom: 0.5rem; color: var(--success);">
+                            <i class="ph-bold ph-lightbulb"></i> How These Numbers Work:
+                        </div>
+                        {% for explanation in client['roi_intelligence']['formula_transparency'] %}
+                        <div style="font-size: 0.875rem; color: var(--text-primary); margin-bottom: 0.5rem;">• {{ explanation }}</div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                {% else %}
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; color: var(--success);">
+                        <i class="ph-bold ph-trend-up"></i> Revenue Opportunity Breakdown
+                    </h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                        <div style="background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); padding: 1.5rem; border-radius: 12px; color: white; text-align: center;">
+                            <div style="font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem;">{{ client['profit_score'] }}%</div>
+                            <div style="opacity: 0.9;">Growth Potential</div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if client.get('competitors') and client['competitors']|length > 0 %}
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; color: var(--accent);">
+                        <i class="ph-bold ph-users-three"></i> Competitor Comparison (Local Rankings)
+                    </h3>
+                    <div style="background: white; padding: 1.5rem; border-radius: 12px; border: 2px solid var(--accent);">
+                        <div style="display: grid; gap: 1rem;">
+                            {% for comp in client['competitors'] %}
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: var(--bg-light); border-radius: 8px;">
+                                <div>
+                                    <div style="font-weight: 700;">#{{ comp.get('position', '?') }} {{ comp.get('name', 'Unknown') }}</div>
+                                    <div style="font-size: 0.875rem; color: var(--text-secondary);">{{ comp.get('source', 'Google') }}</div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div class="rating"><i class="ph-bold ph-star"></i> {{ comp.get('rating', 'N/A') }}</div>
+                                    {% if comp.get('rating', 0) > client.get('rating', 0) %}
+                                    <div style="font-size: 0.75rem; color: var(--danger);">+{{ "%.1f"|format(comp['rating'] - client['rating']) }} stars ahead</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <div style="margin-top: 1rem; padding: 1rem; background: rgba(255, 107, 53, 0.1); border-radius: 8px;">
+                            <strong style="color: var(--primary);"><i class="ph-bold ph-target"></i> Opportunity:</strong> 
+                            They're ranking higher in local search - this is lost visibility and customers going to them instead.
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; color: var(--warning);">
+                        <i class="ph-bold ph-clipboard-text"></i> Recommended Action Plan
+                    </h3>
+                    <div style="padding: 1.5rem; background: var(--bg-card); border: 2px solid var(--warning); border-radius: 12px;">
+                        <ol style="padding-left: 1.5rem; line-height: 2; color: var(--text-primary);">
+                            <li><strong>Immediate:</strong> Address critical online presence gaps (website, social media)</li>
+                            <li><strong>Week 1-2:</strong> Implement reputation management and review generation strategy</li>
+                            <li><strong>Week 3-4:</strong> Launch targeted SEO and visibility campaign</li>
+                            <li><strong>Week 5-8:</strong> Optimize customer acquisition funnel and response systems</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div style="background: linear-gradient(135deg, rgba(255, 107, 53, 0.2) 0%, rgba(247, 127, 0, 0.2) 100%); padding: 1.5rem; border-radius: 12px; border: 2px solid var(--primary);">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <i class="ph-bold ph-fire" style="font-size: 2rem; color: var(--primary);"></i>
+                        <div>
+                            <div style="font-size: 1.25rem; font-weight: 700;">Why This Client is Hot</div>
+                            <div style="color: var(--text-secondary);">Perfect timing and high ROI potential</div>
+                        </div>
+                    </div>
+                    <p style="line-height: 1.8;">
+                        This business is actively losing customers to competitors due to fixable digital marketing gaps. 
+                        They're likely aware of the problem but lack expertise to solve it. 
+                        Your timing is perfect - they're losing revenue daily and need immediate help.
+                    </p>
+                </div>
+            </div>
+        </details>
+
+        <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap;">
+            <a href="{{ url_for('outreach') }}" class="btn btn-primary" style="font-size: 1.1rem; padding: 0.875rem 2rem;">
+                <i class="ph-bold ph-paper-plane-tilt"></i> Generate Pitch Message
+            </a>
+            <button class="btn btn-secondary" onclick="window.print()" style="font-size: 1.1rem; padding: 0.875rem 2rem;">
+                <i class="ph ph-download-simple"></i> Save as PDF
+            </button>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+
+{% block title %}Value Calculator - SalesHunter AI{% endblock %}
+
+{% block content %}
+<div id="contentArea" class="container">
+    <div class="page-header">
+        <h1 class="page-title"><i class="ph-bold ph-currency-dollar"></i> Value Calculator</h1>
+        <p class="page-subtitle">See the real revenue potential from your discovered leads</p>
+    </div>
+
+    {% if stats.total_leads == 0 %}
+    <div class="card" style="text-align: center; padding: 3rem;">
+        <i class="ph-bold ph-magnifying-glass" style="font-size: 4rem; color: var(--primary); margin-bottom: 1rem;"></i>
+        <h2 style="margin-bottom: 1rem;">No Leads Found Yet</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">Find some leads first to see your revenue potential!</p>
+        <a href="/find-clients" class="btn btn-primary">
+            <i class="ph-bold ph-target"></i> Find Clients Now
+        </a>
+    </div>
+    {% else %}
+
+    <!-- Real Opportunity Summary -->
+    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+        <div class="card" style="background: linear-gradient(135deg, var(--primary), var(--accent)); color: white;">
+            <div style="text-align: center;">
+                <div style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">Total Opportunity Found</div>
+                <div style="font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem;">${{ "{:,}".format(stats.total_monthly_opportunity|int) }}</div>
+                <div style="font-size: 0.75rem; opacity: 0.8;">per month from {{ stats.total_leads }} leads</div>
+            </div>
+        </div>
+
+        <div class="card" style="background: linear-gradient(135deg, #10b981, #059669); color: white;">
+            <div style="text-align: center;">
+                <div style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">Annual Opportunity</div>
+                <div style="font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem;">${{ "{:,}".format(stats.total_annual_opportunity|int) }}</div>
+                <div style="font-size: 0.75rem; opacity: 0.8;">potential yearly revenue</div>
+            </div>
+        </div>
+
+        <div class="card" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: white;">
+            <div style="text-align: center;">
+                <div style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">High-Value Leads</div>
+                <div style="font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem;">{{ stats.high_value_leads }}</div>
+                <div style="font-size: 0.75rem; opacity: 0.8;">profit score 70+</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Your Revenue Calculation -->
+    <div class="card">
+        <h2 class="card-header"><i class="ph-bold ph-calculator"></i> Your Revenue Calculator</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">Calculate how much YOU can earn by helping these businesses fix their problems</p>
+        
+        <div class="grid" style="grid-template-columns: 2fr 1fr; gap: 2rem;">
+            <div>
+                <div class="form-group">
+                    <label class="form-label">Your Service Package Price</label>
+                    <select id="serviceType" class="form-control" onchange="updateCalculation()">
+                        <option value="1500">SEO Services ($1,500)</option>
+                        <option value="2000" selected>Web Design/Redesign ($2,000)</option>
+                        <option value="2500">Reputation Management ($2,500)</option>
+                        <option value="3000">Marketing Package ($3,000)</option>
+                        <option value="5000">Full Digital Transformation ($5,000)</option>
+                        <option value="1000">Social Media Management ($1,000/mo)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">How Many Leads Will You Close?</label>
+                    <input type="number" id="clientCount" class="form-control" value="{{ [5, stats.total_leads]|min }}" min="1" max="{{ stats.total_leads }}" onchange="updateCalculation()">
+                    <small style="color: var(--text-secondary);">You have {{ stats.total_leads }} qualified leads ready to contact</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Your Expected Close Rate</label>
+                    <select id="conversionRate" class="form-control" onchange="updateCalculation()">
+                        <option value="0.10">10% (Just Starting)</option>
+                        <option value="0.20" selected>20% (Average Closer)</option>
+                        <option value="0.30">30% (Good Closer)</option>
+                        <option value="0.40">40% (Expert Closer)</option>
+                        <option value="0.50">50% (Top 1% Closer)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="card" style="background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(0, 78, 137, 0.1)); border: 2px solid var(--primary);">
+                <div style="text-align: center;">
+                    <div style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Your Monthly Earnings</div>
+                    <div id="yourMonthlyRevenue" style="font-size: 2.5rem; font-weight: 800; color: var(--primary); margin-bottom: 1rem;">$10,000</div>
+                    
+                    <div style="background: white; padding: 1rem; border-radius: 8px; text-align: left; font-size: 0.875rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                            <span>Leads to Contact:</span>
+                            <strong id="leadsNeeded">25</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                            <span>Expected Closes:</span>
+                            <strong id="expectedClients">5</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding-top: 0.75rem; border-top: 1px solid var(--border-color);">
+                            <span>Annual Earnings:</span>
+                            <strong id="yourAnnualRevenue" style="color: var(--primary);">$120,000</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Opportunities -->
+    <div class="card">
+        <h2 class="card-header"><i class="ph-bold ph-chart-line-up"></i> Your Top Opportunities</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">These businesses are losing the most money - easiest to close!</p>
+        
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Business</th>
+                        <th>Location</th>
+                        <th>Profit Score</th>
+                        <th>They're Losing</th>
+                        <th>Urgency</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for client in clients[:10] %}
+                    <tr>
+                        <td>
+                            <div style="font-weight: 600;">{{ client.business_name[:50] }}</div>
+                            <div style="font-size: 0.875rem; color: var(--text-secondary);">{{ client.business_type or 'Business' }}</div>
+                        </td>
+                        <td>{{ client.location }}</td>
+                        <td>
+                            <span class="badge badge-{% if client.profit_score >= 80 %}danger{% elif client.profit_score >= 60 %}warning{% else %}secondary{% endif %}">
+                                {{ client.profit_score }}/100
+                            </span>
+                        </td>
+                        <td>
+                            <strong style="color: var(--danger);">${{ "{:,}".format(client.roi_intelligence.monthly_revenue_loss|int) }}/mo</strong>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">${{ "{:,}".format((client.roi_intelligence.monthly_revenue_loss * 12)|int) }}/year</div>
+                        </td>
+                        <td>
+                            {% if client.urgency == 'High' %}
+                            <span style="color: var(--danger);">🔥 High</span>
+                            {% elif client.urgency == 'Medium' %}
+                            <span style="color: var(--warning);">⚡ Medium</span>
+                            {% else %}
+                            <span style="color: var(--text-secondary);">• Low</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="/outreach?client={{ client.id }}" class="btn btn-sm btn-primary">
+                                <i class="ph-bold ph-paper-plane-tilt"></i> Pitch Now
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ROI Breakdown -->
+    <div class="card" style="background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(0, 78, 137, 0.1)); border: 2px solid var(--primary);">
+        <h3 style="color: var(--primary); margin-bottom: 1.5rem;"><i class="ph-bold ph-lightbulb"></i> How to Close These Deals</h3>
+        
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+            <div>
+                <div style="font-size: 1.25rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem;">1. Show Them The Money</div>
+                <p style="font-size: 0.875rem; color: var(--text-secondary);">
+                    Use the "They're Losing" numbers above in your pitch. When they see they're losing ${{ "{:,}".format(stats.avg_opportunity_per_lead|int) }}/month, your $2,000 service is an easy yes.
+                </p>
+            </div>
+
+            <div>
+                <div style="font-size: 1.25rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem;">2. Target High Urgency First</div>
+                <p style="font-size: 0.875rem; color: var(--text-secondary);">
+                    You have {{ stats.high_value_leads }} businesses with profit scores 70+. These are actively bleeding money and need help NOW. Start here.
+                </p>
+            </div>
+
+            <div>
+                <div style="font-size: 1.25rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem;">3. Use AI Outreach</div>
+                <p style="font-size: 0.875rem; color: var(--text-secondary);">
+                    Click "Pitch Now" to generate personalized messages that reference their specific problems. This converts 5x better than generic templates.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    {% endif %}
+</div>
+
+<script>
+function updateCalculation() {
+    const serviceValue = parseInt(document.getElementById('serviceType').value);
+    const clientCount = parseInt(document.getElementById('clientCount').value);
+    const conversionRate = parseFloat(document.getElementById('conversionRate').value);
+    
+    const leadsNeeded = Math.ceil(clientCount / conversionRate);
+    const monthlyRevenue = serviceValue * clientCount;
+    const annualRevenue = monthlyRevenue * 12;
+    
+    document.getElementById('yourMonthlyRevenue').textContent = '$' + monthlyRevenue.toLocaleString();
+    document.getElementById('yourAnnualRevenue').textContent = '$' + annualRevenue.toLocaleString();
+    document.getElementById('leadsNeeded').textContent = leadsNeeded;
+    document.getElementById('expectedClients').textContent = clientCount;
+}
+
+// Initial calculation
+updateCalculation();
+</script>
+{% endblock %}

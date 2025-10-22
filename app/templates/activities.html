@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}Deal Activity - SalesHunter AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="ph-bold ph-clock-counter-clockwise"></i> Deal Activity</h1>
+    <p>Track every interaction with your clients</p>
+</div>
+
+<div style="margin-bottom: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+    <button onclick="toggleModal('addActivityModal')" class="btn btn-primary">
+        <i class="ph-bold ph-plus"></i> Log Activity
+    </button>
+    <div style="flex: 1; min-width: 250px;">
+        <input type="text" id="activitySearch" placeholder="Search activities..." 
+               onkeyup="filterActivities()" 
+               style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text);">
+    </div>
+    <select id="activityTypeFilter" onchange="filterActivities()" 
+            style="padding: 0.75rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text);">
+        <option value="">All Types</option>
+        <option value="Call">Calls</option>
+        <option value="Email">Emails</option>
+        <option value="Meeting">Meetings</option>
+        <option value="Note">Notes</option>
+        <option value="Intelligence Gathered">Intelligence</option>
+    </select>
+</div>
+
+{% if activities %}
+<div class="timeline">
+    {% for activity in activities %}
+    <div class="timeline-item card">
+        <div class="activity-header" style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+            <div>
+                <h3 style="margin-bottom: 0.25rem;">
+                    {% if activity.activity_type == 'Call' %}
+                        <i class="ph ph-phone" style="color: var(--primary);"></i>
+                    {% elif activity.activity_type == 'Email' %}
+                        <i class="ph ph-envelope" style="color: var(--secondary);"></i>
+                    {% elif activity.activity_type == 'Meeting' %}
+                        <i class="ph ph-users" style="color: var(--accent);"></i>
+                    {% else %}
+                        <i class="ph ph-note" style="color: var(--text-secondary);"></i>
+                    {% endif %}
+                    {{ activity.activity_type }}
+                </h3>
+                <p style="color: var(--text-secondary); font-size: 0.875rem; margin: 0;">
+                    <strong>{{ activity.business_name }}</strong> • {{ activity.created_at }}
+                </p>
+            </div>
+            {% if activity.outcome %}
+            {% set outcome_lower = activity.outcome.lower() %}
+            <span class="badge badge-{{ 'success' if 'positive' in outcome_lower or 'interested' in outcome_lower or 'scheduled' in outcome_lower else 'warning' }}">
+                {{ activity.outcome }}
+            </span>
+            {% endif %}
+        </div>
+        {% if activity.notes %}
+            {% if activity.notes.startswith('{') or activity.notes.startswith('[') %}
+                {# This is likely JSON data - format it nicely or hide it #}
+                <details style="margin-top: 1rem;">
+                    <summary style="cursor: pointer; color: var(--text-secondary); font-size: 0.875rem;">
+                        <i class="ph ph-code"></i> View technical details
+                    </summary>
+                    <div style="background: var(--bg); padding: 1rem; border-radius: 8px; margin-top: 0.5rem; max-height: 200px; overflow-y: auto;">
+                        <pre style="white-space: pre-wrap; margin: 0; font-size: 0.75rem; color: var(--text-secondary);">{{ activity.notes[:500] }}{% if activity.notes|length > 500 %}...{% endif %}</pre>
+                    </div>
+                </details>
+            {% else %}
+                <p style="margin: 0;">{{ activity.notes }}</p>
+            {% endif %}
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <i class="ph-bold ph-clock-counter-clockwise" style="font-size: 4rem; color: var(--text-secondary);"></i>
+    <h3>No Activities Logged Yet</h3>
+    <p>Start tracking your interactions with clients to build a complete activity history</p>
+    <button onclick="toggleModal('addActivityModal')" class="btn btn-primary">
+        <i class="ph-bold ph-plus"></i> Log Your First Activity
+    </button>
+</div>
+{% endif %}
+
+<div id="addActivityModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Log Activity</h2>
+            <button onclick="toggleModal('addActivityModal')" class="close-btn">&times;</button>
+        </div>
+        <form method="POST" action="{{ url_for('add_activity') }}">
+            <div class="form-group">
+                <label>Client</label>
+                <select name="client_id" required>
+                    <option value="">Select client...</option>
+                    {% for client in clients %}
+                    <option value="{{ client.id }}">{{ client.business_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Activity Type</label>
+                <select name="activity_type" required>
+                    <option value="Call">Phone Call</option>
+                    <option value="Email">Email Sent</option>
+                    <option value="Meeting">Meeting</option>
+                    <option value="Note">General Note</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Notes</label>
+                <textarea name="notes" rows="4" placeholder="What happened during this interaction?"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Outcome</label>
+                <select name="outcome">
+                    <option value="">Select outcome...</option>
+                    <option value="Positive - Interested">Positive - Interested</option>
+                    <option value="Neutral - Follow up later">Neutral - Follow up later</option>
+                    <option value="Negative - Not interested">Negative - Not interested</option>
+                    <option value="Scheduled next meeting">Scheduled next meeting</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Log Activity</button>
+        </form>
+    </div>
+</div>
+
+<style>
+.timeline { position: relative; }
+.timeline-item { margin-bottom: 1.5rem; }
+.badge { padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+.badge-success { background: rgba(16, 185, 129, 0.2); color: #10b981; }
+.badge-warning { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+.modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); }
+.modal.active { display: flex; align-items: center; justify-content: center; }
+.modal-content { background: var(--card-bg); padding: 2rem; border-radius: 12px; max-width: 500px; width: 90%; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.close-btn { background: none; border: none; font-size: 2rem; cursor: pointer; color: var(--text-secondary); }
+</style>
+
+<script>
+function toggleModal(modalId) {
+    document.getElementById(modalId).classList.toggle('active');
+}
+
+function filterActivities() {
+    const searchTerm = document.getElementById('activitySearch').value.toLowerCase();
+    const typeFilter = document.getElementById('activityTypeFilter').value;
+    const items = document.querySelectorAll('.timeline-item');
+    
+    items.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        const matchesSearch = text.includes(searchTerm);
+        const activityType = item.querySelector('h3').textContent.trim();
+        const matchesType = !typeFilter || activityType === typeFilter;
+        
+        item.style.display = (matchesSearch && matchesType) ? 'block' : 'none';
+    });
+}
+</script>
+{% endblock %}

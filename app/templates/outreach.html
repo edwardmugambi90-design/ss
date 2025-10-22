@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Pitch Generator - SalesHunter AI{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1 class="page-title"><i class="ph-bold ph-megaphone"></i> Pitch Generator</h1>
+        <p class="page-subtitle">Create personalized outreach messages instantly</p>
+    </div>
+
+    <div class="card">
+        <h2 class="card-header"><i class="ph-bold ph-lightning"></i> Generate Outreach</h2>
+        
+        <form id="outreachForm">
+            <div class="form-group">
+                <label class="form-label"><i class="ph ph-buildings"></i> Select Business</label>
+                <select name="lead_id" id="leadSelect" class="form-control" required>
+                    <option value="">Choose a client...</option>
+                    {% for client in clients %}
+                    <option value="{{ client['id'] }}">{{ client['business_name'] }} (Score: {{ client['profit_score'] }}/100)</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label"><i class="ph ph-smiley"></i> Tone</label>
+                <select name="tone" id="toneSelect" class="form-control">
+                    <option value="friendly">Friendly & Approachable</option>
+                    <option value="expert">Expert & Professional</option>
+                    <option value="bold">Bold & Direct</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label"><i class="ph ph-envelope"></i> Message Type</label>
+                <div style="display: flex; gap: 1rem;">
+                    <button type="button" class="btn btn-primary" onclick="generateMessage('email')">
+                        <i class="ph-bold ph-envelope-simple"></i> Generate Email
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="generateMessage('dm')">
+                        <i class="ph-bold ph-chat-circle-text"></i> Generate DM
+                    </button>
+                </div>
+            </div>
+        </form>
+        
+        <div id="loadingIndicator" style="display: none; text-align: center; padding: 2rem;">
+            <div class="spinner"></div>
+            <p style="margin-top: 1rem; color: var(--text-secondary);">AI is crafting your personalized message...</p>
+        </div>
+        
+        <div id="messageOutput" style="display: none;">
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;"><i class="ph-bold ph-file-text"></i> Generated Message</h3>
+            <div class="message-output" id="messageText"></div>
+            <div style="margin-top: 1rem; display: flex; gap: 1rem;">
+                <button class="btn btn-primary" onclick="copyMessage()">
+                    <i class="ph-bold ph-copy"></i> Copy to Clipboard
+                </button>
+                <button class="btn btn-outline" onclick="regenerate()">
+                    <i class="ph-bold ph-arrows-clockwise"></i> Regenerate
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+async function generateMessage(type) {
+    const leadId = document.getElementById('leadSelect').value;
+    const tone = document.getElementById('toneSelect').value;
+    
+    if (!leadId) {
+        alert('Please select a business first');
+        return;
+    }
+    
+    document.getElementById('loadingIndicator').style.display = 'block';
+    document.getElementById('messageOutput').style.display = 'none';
+    
+    try {
+        const response = await fetch('/generate-message', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ lead_id: leadId, tone: tone, type: type })
+        });
+        
+        const data = await response.json();
+        
+        document.getElementById('loadingIndicator').style.display = 'none';
+        document.getElementById('messageOutput').style.display = 'block';
+        document.getElementById('messageText').textContent = data.message;
+    } catch (error) {
+        alert('Error generating message: ' + error);
+        document.getElementById('loadingIndicator').style.display = 'none';
+    }
+}
+
+function copyMessage() {
+    const text = document.getElementById('messageText').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const btn = event.target.closest('button');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="ph-bold ph-check"></i> Copied!';
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+        }, 2000);
+    });
+}
+
+function regenerate() {
+    const type = confirm('Generate Email (OK) or DM (Cancel)?') ? 'email' : 'dm';
+    generateMessage(type);
+}
+</script>
+{% endblock %}

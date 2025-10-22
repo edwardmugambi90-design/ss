@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Auto-Followup - SalesHunter AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="ph-bold ph-envelope-simple"></i> Auto-Followup</h1>
+    <p>Create automated follow-up campaigns that run on autopilot</p>
+</div>
+
+<div style="margin-bottom: 2rem;">
+    <button onclick="toggleModal('createSequenceModal')" class="btn btn-primary">
+        <i class="ph-bold ph-plus"></i> Create New Sequence
+    </button>
+</div>
+
+{% if sequences %}
+<div class="grid">
+    {% for sequence in sequences %}
+    <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+            <h3 style="margin: 0;">{{ sequence.name }}</h3>
+            <span class="email-count-badge">{{ sequence.email_count }} {% if sequence.email_count == 1 %}email{% else %}emails{% endif %}</span>
+        </div>
+        <p style="color: var(--text-secondary); margin-bottom: 1rem;">{{ sequence.description or 'No description' }}</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem;">
+            {% if sequence.email_count > 0 %}
+            <div style="background: var(--bg-light); padding: 0.75rem; border-radius: 8px;">
+                <div style="font-size: 0.875rem; color: var(--text-secondary);">
+                    <i class="ph ph-envelope"></i> {{ sequence.email_count }} emails
+                </div>
+            </div>
+            {% endif %}
+            <div style="background: var(--bg-light); padding: 0.75rem; border-radius: 8px;">
+                <div style="font-size: 0.875rem; color: var(--text-secondary);">
+                    <i class="ph ph-users"></i> {{ sequence.assigned_count or 0 }} clients enrolled
+                </div>
+            </div>
+        </div>
+        <div class="card-footer" style="display: flex; gap: 1rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+            <a href="{{ url_for('edit_sequence', sequence_id=sequence.id) }}" class="btn btn-secondary" style="flex: 1;">
+                <i class="ph-bold ph-pencil-simple"></i> Edit Sequence
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <i class="ph-bold ph-envelope-simple" style="font-size: 4rem; color: var(--text-secondary);"></i>
+    <h3>No Auto-Followup Yet</h3>
+    <p>Create your first automated email sequence to follow up with leads on autopilot</p>
+    <button onclick="toggleModal('createSequenceModal')" class="btn btn-primary">
+        <i class="ph-bold ph-plus"></i> Create Your First Sequence
+    </button>
+</div>
+{% endif %}
+
+<div id="createSequenceModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Create Email Sequence</h2>
+            <button onclick="toggleModal('createSequenceModal')" class="close-btn">&times;</button>
+        </div>
+        <form method="POST" action="{{ url_for('create_sequence') }}">
+            <div class="form-group">
+                <label>Sequence Name</label>
+                <input type="text" name="name" required placeholder="e.g., 5-Day Follow-up Campaign">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea name="description" placeholder="What's this sequence for?" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Create Sequence</button>
+        </form>
+    </div>
+</div>
+
+<style>
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+.modal.active { display: flex; align-items: center; justify-content: center; }
+.modal-content {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 12px;
+    max-width: 500px;
+    width: 90%;
+}
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+}
+.email-count-badge {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 0.35rem 0.75rem;
+    border-radius: 16px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+</style>
+
+<script>
+function toggleModal(modalId) {
+    document.getElementById(modalId).classList.toggle('active');
+}
+</script>
+{% endblock %}

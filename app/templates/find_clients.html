@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Lead Hunter - SalesHunter AI{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1 class="page-title"><i class="ph-bold ph-brain"></i> AI Prospector Tool</h1>
+        <p class="page-subtitle">Find 5 ready-to-pitch clients in your niche</p>
+    </div>
+
+    <div class="card">
+        <h2 class="card-header"><i class="ph-bold ph-sliders-horizontal"></i> Search Parameters</h2>
+        
+        <form method="POST" action="{{ url_for('find_clients') }}" id="searchForm">
+            <div class="form-group">
+                <label class="form-label"><i class="ph ph-briefcase"></i> Business Type / Niche</label>
+                <input type="text" name="business_type" class="form-control" 
+                       placeholder="e.g., Dentists, Plumbers, Restaurants" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label"><i class="ph ph-map-pin"></i> City / Location</label>
+                <input type="text" name="location" class="form-control" 
+                       placeholder="e.g., Chicago, New York, Los Angeles" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" id="searchBtn" style="font-size: 1.125rem;">
+                <i class="ph-bold ph-magnifying-glass"></i> Lead Hunter Now
+            </button>
+        </form>
+        
+        <div id="loadingSection" style="display: none; text-align: center; margin-top: 2rem; padding: 2rem;">
+            <div class="spinner"></div>
+            <p style="margin-top: 1.5rem; color: var(--text-secondary); font-size: 1.125rem;">
+                <strong>AI is analyzing market opportunities...</strong>
+            </p>
+            <p style="color: var(--text-muted); margin-top: 0.5rem;">
+                Scanning Yellow Pages, Yelp, and Google Maps...
+            </p>
+        </div>
+    </div>
+
+    <div class="card" style="background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(0, 78, 137, 0.1)); border: 2px solid var(--primary);">
+        <h3 style="color: var(--primary); margin-bottom: 1rem;"><i class="ph-bold ph-lightbulb"></i> How It Works</h3>
+        <ul style="list-style: none; padding-left: 0;">
+            <li style="margin-bottom: 0.75rem;"><i class="ph-bold ph-check-circle" style="color: var(--success); margin-right: 0.5rem;"></i> AI scans Yellow Pages, Yelp, and Google Maps</li>
+            <li style="margin-bottom: 0.75rem;"><i class="ph-bold ph-check-circle" style="color: var(--success); margin-right: 0.5rem;"></i> Analyzes reviews, ratings, website quality, social media</li>
+            <li style="margin-bottom: 0.75rem;"><i class="ph-bold ph-check-circle" style="color: var(--success); margin-right: 0.5rem;"></i> Calculates profit scores and urgency ratings</li>
+            <li style="margin-bottom: 0.75rem;"><i class="ph-bold ph-check-circle" style="color: var(--success); margin-right: 0.5rem;"></i> Identifies pain points and weaknesses</li>
+            <li style="margin-bottom: 0.75rem;"><i class="ph-bold ph-check-circle" style="color: var(--success); margin-right: 0.5rem;"></i> Returns top 5 clients ready to pitch</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+document.getElementById('searchForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const btn = document.getElementById('searchBtn');
+    const originalBtnText = btn.innerHTML;
+    btn.innerHTML = '<i class="ph ph-spinner-gap"></i> Analyzing...';
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+    
+    document.getElementById('loadingSection').style.display = 'block';
+    
+    const formData = new FormData(this);
+    
+    try {
+        const response = await fetch('{{ url_for("find_clients") }}', {
+            method: 'POST',
+            body: formData,
+            redirect: 'follow'
+        });
+        
+        const html = await response.text();
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
+        const newContent = doc.querySelector('#contentArea') || doc.querySelector('.container');
+        
+        if (newContent) {
+            document.getElementById('contentArea').innerHTML = newContent.innerHTML;
+            window.history.pushState({}, '', response.url);
+            
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            const scripts = document.getElementById('contentArea').querySelectorAll('script');
+            scripts.forEach(script => {
+                const newScript = document.createElement('script');
+                newScript.textContent = script.textContent;
+                document.body.appendChild(newScript);
+                document.body.removeChild(newScript);
+            });
+        }
+    } catch (error) {
+        console.error('Search error:', error);
+        btn.innerHTML = originalBtnText;
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        document.getElementById('loadingSection').style.display = 'none';
+        alert('An error occurred. Please try again.');
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,374 @@
+{% extends "base.html" %}
+
+{% block title %}Follow-Ups - SalesHunter AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="ph-bold ph-check-square"></i> Follow-Ups</h1>
+    <p>Never miss a follow-up or deadline</p>
+</div>
+
+<div style="margin-bottom: 2rem;">
+    <button onclick="toggleModal('addTaskModal')" class="btn btn-primary">
+        <i class="ph-bold ph-plus"></i> Create Follow-Up
+    </button>
+</div>
+
+<div class="task-sections">
+    {% if overdue %}
+    <div class="task-section">
+        <h2 style="color: #ef4444; display: flex; align-items: center; gap: 0.5rem;">
+            <i class="ph-bold ph-warning"></i> Overdue ({{ overdue|length }})
+        </h2>
+        {% for task in overdue %}
+        {% include 'task_item.html' %}
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="task-section">
+        <h2 style="display: flex; align-items: center; gap: 0.5rem;">
+            <i class="ph-bold ph-calendar"></i> Upcoming ({{ upcoming|length }})
+        </h2>
+        {% if upcoming %}
+            {% for task in upcoming %}
+            {% include 'task_item.html' %}
+            {% endfor %}
+        {% else %}
+            <p style="color: var(--text-secondary);">No upcoming tasks</p>
+        {% endif %}
+    </div>
+
+    {% if completed %}
+    <div class="task-section">
+        <h2 style="color: var(--text-secondary); display: flex; align-items: center; gap: 0.5rem;">
+            <i class="ph-bold ph-check-circle"></i> Recently Completed ({{ completed|length }})
+        </h2>
+        {% for task in completed %}
+        {% include 'task_item.html' %}
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+
+<div id="addTaskModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Create Follow-Up Task</h2>
+            <button onclick="toggleModal('addTaskModal')" class="close-btn">&times;</button>
+        </div>
+        <form method="POST" action="{{ url_for('add_task') }}" id="taskForm">
+            <div class="form-group">
+                <label><i class="ph-bold ph-user"></i> Related Client (Optional)</label>
+                <select name="client_id" id="clientSelect" onchange="updateClientData()">
+                    <option value="">None (general task)</option>
+                    {% for client in clients %}
+                    <option value="{{ client.id }}" 
+                            data-name="{{ client.business_name }}"
+                            data-weakness="{{ client.weakness }}"
+                            data-score="{{ client.profit_score }}">
+                        {{ client.business_name }} - Score: {{ client.profit_score }}/100
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label><i class="ph-bold ph-sparkle"></i> Quick Templates (Auto-fill!)</label>
+                <select id="templateSelect" onchange="fillTaskTemplate()">
+                    <option value="">Start from scratch</option>
+                    <optgroup label="📞 Initial Outreach">
+                        <option value="initial_email">Send Initial Email</option>
+                        <option value="initial_call">Make Initial Phone Call</option>
+                        <option value="linkedin_dm">Send LinkedIn DM</option>
+                    </optgroup>
+                    <optgroup label="🔄 Follow-Ups">
+                        <option value="followup_email">Follow-Up Email (No Response)</option>
+                        <option value="followup_call">Follow-Up Call (2nd Attempt)</option>
+                        <option value="final_followup">Final Follow-Up (Last Chance)</option>
+                    </optgroup>
+                    <optgroup label="📅 Discovery & Meetings">
+                        <option value="discovery_call">Schedule Discovery Call</option>
+                        <option value="send_proposal">Send Proposal</option>
+                        <option value="proposal_followup">Follow-Up on Proposal</option>
+                    </optgroup>
+                    <optgroup label="🎯 Closing">
+                        <option value="close_deal">Close Deal / Get Contract Signed</option>
+                        <option value="collect_payment">Collect Deposit/Payment</option>
+                        <option value="onboarding">Client Onboarding</option>
+                    </optgroup>
+                    <optgroup label="⭐ Post-Sale">
+                        <option value="check_in">Check-In with Active Client</option>
+                        <option value="request_referral">Request Referral</option>
+                        <option value="request_review">Request Testimonial/Review</option>
+                    </optgroup>
+                </select>
+                <p style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 0.5rem;">
+                    <i class="ph-bold ph-lightbulb"></i> Select a template to auto-fill title and details!
+                </p>
+            </div>
+
+            <div class="form-group">
+                <label>Task Title</label>
+                <input type="text" name="title" id="titleInput" required placeholder="e.g., Follow up with ABC Plumbing">
+            </div>
+            
+            <div class="form-group">
+                <label>Description / Notes</label>
+                <textarea name="description" id="descriptionInput" rows="3" placeholder="What needs to be done..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Due Date & Time</label>
+                <input type="datetime-local" name="due_date" id="dueDateInput" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Priority</label>
+                <select name="priority" id="priorityInput">
+                    <option value="High">🔥 High - Urgent</option>
+                    <option value="Medium" selected>⚡ Medium - Important</option>
+                    <option value="Low">✓ Low - When you can</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Create Follow-Up</button>
+        </form>
+    </div>
+</div>
+
+<style>
+.task-sections { display: flex; flex-direction: column; gap: 2rem; }
+.task-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s;
+}
+.task-item:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.task-info { flex: 1; }
+.task-title { margin: 0 0 0.25rem 0; display: flex; align-items: center; gap: 0.5rem; }
+.task-meta { font-size: 0.875rem; color: var(--text-secondary); margin: 0; }
+.priority-high { color: #ef4444; }
+.priority-medium { color: #f59e0b; }
+.priority-low { color: #10b981; }
+.modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); }
+.modal.active { display: flex; align-items: center; justify-content: center; padding: 2rem; }
+.modal-content { background: var(--card-bg); padding: 2rem; border-radius: 12px; max-width: 500px; width: 90%; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.close-btn { background: none; border: none; font-size: 2rem; cursor: pointer; color: var(--text-secondary); }
+</style>
+
+<script>
+// Initialize task client data if not already defined
+if (typeof window.taskClientData === 'undefined') {
+    window.taskClientData = {
+        name: '',
+        weakness: '',
+        score: 0
+    };
+}
+
+// Task templates - preloaded resources for auto-follows
+window.taskTemplates = {
+    initial_email: {
+        title: "Send initial outreach email to [CLIENT]",
+        description: "Send personalized email mentioning [WEAKNESS] and how you can help. Use Pitch Generator for template.",
+        priority: "High",
+        hoursFromNow: 2
+    },
+    initial_call: {
+        title: "Call [CLIENT] - First contact",
+        description: "Introduce yourself, mention [WEAKNESS], and offer free 15-min consultation. Be friendly and consultative.",
+        priority: "High",
+        hoursFromNow: 4
+    },
+    linkedin_dm: {
+        title: "Send LinkedIn DM to [CLIENT]",
+        description: "Short, friendly message about [WEAKNESS]: 'Hi, noticed your business could benefit from help with this. Happy to share some quick wins if you're interested.'",
+        priority: "Medium",
+        hoursFromNow: 3
+    },
+    followup_email: {
+        title: "Follow-up email to [CLIENT] (no response yet)",
+        description: "Subject: 'Quick follow-up - [WEAKNESS]' | Keep it short, add value (send them a tip about fixing this), ask if they got your last message.",
+        priority: "High",
+        hoursFromNow: 48
+    },
+    followup_call: {
+        title: "Second phone call attempt to [CLIENT]",
+        description: "If no answer, leave voicemail: 'Hi, this is [Your Name]. I sent an email about [WEAKNESS]. I have 2 quick ideas that could help. Call me back at [Your Phone].'",
+        priority: "Medium",
+        hoursFromNow: 72
+    },
+    final_followup: {
+        title: "Final follow-up to [CLIENT] (last attempt)",
+        description: "Subject: 'Last email - still interested?' | Simple: 'Haven't heard back. If timing isn't right, no worries! Let me know if you want to connect later.'",
+        priority: "Low",
+        hoursFromNow: 120
+    },
+    discovery_call: {
+        title: "Discovery call scheduled with [CLIENT]",
+        description: "15-min call agenda: 1) Ask about their biggest challenge, 2) Confirm [WEAKNESS] you found, 3) Present solution, 4) Offer to send proposal.",
+        priority: "High",
+        hoursFromNow: 24
+    },
+    send_proposal: {
+        title: "Send proposal to [CLIENT]",
+        description: "Use Proposals feature to create and send. Follow up immediately after: 'Just sent proposal. Let me know if you have any questions!'",
+        priority: "High",
+        hoursFromNow: 4
+    },
+    proposal_followup: {
+        title: "Follow-up on proposal sent to [CLIENT]",
+        description: "Call or email: 'Did you get a chance to review the proposal? Any questions I can answer?' Be ready to handle objections.",
+        priority: "High",
+        hoursFromNow: 48
+    },
+    close_deal: {
+        title: "Close deal with [CLIENT] - get signature",
+        description: "Send contract via DocuSign/HelloSign or ask them to reply 'I AGREE' to email. Confirm they understand scope and timeline.",
+        priority: "High",
+        hoursFromNow: 6
+    },
+    collect_payment: {
+        title: "Collect 50% deposit from [CLIENT]",
+        description: "Send Stripe/PayPal invoice for 50% upfront. Don't start work until payment received. Be firm but friendly.",
+        priority: "High",
+        hoursFromNow: 12
+    },
+    onboarding: {
+        title: "Onboard new client: [CLIENT]",
+        description: "1) Welcome email with timeline, 2) Request access (website, social media, etc), 3) Schedule kickoff call, 4) Add to project management tool.",
+        priority: "Medium",
+        hoursFromNow: 24
+    },
+    check_in: {
+        title: "Weekly check-in with [CLIENT]",
+        description: "Update them on progress, show results so far, ask if they have questions. Keep them engaged and happy.",
+        priority: "Medium",
+        hoursFromNow: 168
+    },
+    request_referral: {
+        title: "Ask [CLIENT] for referrals",
+        description: "After delivering great results: 'Do you know 2-3 other [business type] who could benefit from similar help? I'd love to help them too!'",
+        priority: "Low",
+        hoursFromNow: 720
+    },
+    request_review: {
+        title: "Request testimonial/review from [CLIENT]",
+        description: "After project success: 'Would you mind leaving a quick review about our work together? It really helps my business grow. Here's the link: [link]'",
+        priority: "Medium",
+        hoursFromNow: 720
+    }
+};
+
+window.fillTaskTemplate = function() {
+    const templateKey = document.getElementById('templateSelect').value;
+    if (!templateKey) return;
+    
+    const template = window.taskTemplates[templateKey];
+    const clientName = window.taskClientData.name || '[CLIENT]';
+    const weakness = window.taskClientData.weakness || 'their online presence issues';
+    
+    let title = template.title.replace(/\[CLIENT\]/g, clientName);
+    let description = template.description
+        .replace(/\[CLIENT\]/g, clientName)
+        .replace(/\[WEAKNESS\]/g, weakness);
+    
+    document.getElementById('titleInput').value = title;
+    document.getElementById('descriptionInput').value = description;
+    document.getElementById('priorityInput').value = template.priority;
+    
+    // Set due date to X hours from now (LOCAL TIME)
+    const dueDate = new Date();
+    dueDate.setHours(dueDate.getHours() + template.hoursFromNow);
+    
+    const year = dueDate.getFullYear();
+    const month = String(dueDate.getMonth() + 1).padStart(2, '0');
+    const day = String(dueDate.getDate()).padStart(2, '0');
+    const hours = String(dueDate.getHours()).padStart(2, '0');
+    const minutes = String(dueDate.getMinutes()).padStart(2, '0');
+    
+    const dateString = `${year}-${month}-${day}T${hours}:${minutes}`;
+    document.getElementById('dueDateInput').value = dateString;
+}
+
+window.updateClientData = function() {
+    const select = document.getElementById('clientSelect');
+    const option = select.options[select.selectedIndex];
+    
+    if (option.value) {
+        window.taskClientData = {
+            name: option.getAttribute('data-name'),
+            weakness: option.getAttribute('data-weakness'),
+            score: option.getAttribute('data-score')
+        };
+        
+        // If template is already selected, update it with new client data
+        if (document.getElementById('templateSelect').value) {
+            window.fillTaskTemplate();
+        }
+    } else {
+        window.taskClientData = {
+            name: '',
+            weakness: '',
+            score: 0
+        };
+    }
+}
+
+function toggleModal(modalId) {
+    document.getElementById(modalId).classList.toggle('active');
+}
+
+function updateTaskStatus(taskId, newStatus) {
+    fetch(`/update-task/${taskId}`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: `status=${newStatus}`
+    }).then(() => location.reload());
+}
+</script>
+
+<!-- Inline task item template -->
+{% macro render_task(task) %}
+<div class="task-item">
+    <div class="task-info">
+        <h3 class="task-title">
+            <span class="priority-{{ task.priority.lower() }}">●</span>
+            {{ task.title }}
+            {% if task.business_name %}
+            <span style="color: var(--text-secondary); font-size: 0.875rem;">• {{ task.business_name }}</span>
+            {% endif %}
+        </h3>
+        <p class="task-meta">
+            {% if task.due_date %}
+            <i class="ph ph-calendar"></i> {{ task.due_date }} •
+            {% endif %}
+            <span class="priority-{{ task.priority.lower() }}">{{ task.priority }} Priority</span>
+        </p>
+        {% if task.description %}
+        <p style="margin-top: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">{{ task.description }}</p>
+        {% endif %}
+    </div>
+    <div style="display: flex; gap: 0.5rem;">
+        {% if task.status != 'Completed' %}
+        <button onclick="updateTaskStatus({{ task.id }}, 'Completed')" class="btn btn-sm btn-success">
+            <i class="ph-bold ph-check"></i> Complete
+        </button>
+        {% else %}
+        <span style="color: var(--text-secondary); font-size: 0.875rem;">✓ Completed</span>
+        {% endif %}
+    </div>
+</div>
+{% endmacro %}
+
+<!-- Render tasks -->
+{{ render_task(task) if task is defined }}
+{% endblock %}

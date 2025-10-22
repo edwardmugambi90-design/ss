@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Sequence - SalesHunter AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="ph-bold ph-envelope-simple"></i> {{ sequence.name }}</h1>
+    <p>{{ sequence.description or 'Build your automated email sequence' }}</p>
+</div>
+
+<div style="margin-bottom: 2rem;">
+    <button onclick="toggleModal('addEmailModal')" class="btn btn-primary">
+        <i class="ph-bold ph-plus"></i> Add Email to Sequence
+    </button>
+    <a href="{{ url_for('email_sequences') }}" class="btn btn-secondary">
+        <i class="ph-bold ph-arrow-left"></i> Back to Sequences
+    </a>
+</div>
+
+{% if emails %}
+<div class="timeline">
+    {% for email in emails|sort(attribute='day_number') %}
+    <div class="timeline-item card">
+        <div class="timeline-badge">Day {{ email.day_number }}</div>
+        <h3>{{ email.subject }}</h3>
+        <div style="background: var(--bg); padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+            <pre style="white-space: pre-wrap; margin: 0;">{{ email.body }}</pre>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <i class="ph-bold ph-envelope" style="font-size: 4rem; color: var(--text-secondary);"></i>
+    <h3>No Emails in This Sequence</h3>
+    <p>Add emails to create your automated follow-up campaign</p>
+    <button onclick="toggleModal('addEmailModal')" class="btn btn-primary">
+        <i class="ph-bold ph-plus"></i> Add First Email
+    </button>
+</div>
+{% endif %}
+
+<div id="addEmailModal" class="modal">
+    <div class="modal-content" style="max-width: 700px;">
+        <div class="modal-header">
+            <h2>Add Email to Sequence</h2>
+            <button onclick="toggleModal('addEmailModal')" class="close-btn">&times;</button>
+        </div>
+        <form method="POST" action="{{ url_for('add_sequence_email', sequence_id=sequence.id) }}">
+            <div class="form-group">
+                <label>Day Number (when to send)</label>
+                <input type="number" name="day_number" required placeholder="e.g., 1, 3, 7" min="0">
+                <small>Day 0 = immediately, Day 1 = next day, etc.</small>
+            </div>
+            <div class="form-group">
+                <label>Email Subject</label>
+                <input type="text" name="subject" required placeholder="Quick question about {{business_name}}">
+            </div>
+            <div class="form-group">
+                <label>Email Body</label>
+                <textarea name="body" required rows="10" placeholder="Hi {{name}},
+
+I noticed {{business_name}} could benefit from..."></textarea>
+                <small>Use variables: {{business_name}}, {{name}}, {{weakness}}</small>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Email</button>
+        </form>
+    </div>
+</div>
+
+<style>
+.timeline { position: relative; }
+.timeline-item {
+    position: relative;
+    padding-left: 3rem;
+    margin-bottom: 2rem;
+}
+.timeline-badge {
+    position: absolute;
+    left: 0;
+    top: 0;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+.modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); overflow-y: auto; }
+.modal.active { display: flex; align-items: center; justify-content: center; padding: 2rem; }
+.modal-content { background: var(--card-bg); padding: 2rem; border-radius: 12px; width: 90%; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.close-btn { background: none; border: none; font-size: 2rem; cursor: pointer; color: var(--text-secondary); }
+</style>
+
+<script>
+function toggleModal(modalId) {
+    document.getElementById(modalId).classList.toggle('active');
+}
+</script>
+{% endblock %}
