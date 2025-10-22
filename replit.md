@@ -50,21 +50,35 @@ Preferred communication style: Simple, everyday language.
 
 **Core Business Logic Modules:**
 
-1. **`scrapers.py` - Multi-Engine Web Scraping Engine**
+1. **`advanced_scrapers.py` - Multi-Engine Web Scraping System (NEW - October 2025)**
+   - **Problem Addressed:** Single-source scrapers kept getting detected and blocked, causing lead hunter to fail
+   - **Solution:** Intelligent multi-engine approach with automatic fallback and maximum anti-detection:
+     - **Search Engines:** DuckDuckGo (primary), Brave Search (privacy-focused), Yandex (different blocking patterns)
+     - **Intelligent Fallback:** If one engine fails, automatically tries next until results found
+     - **Advanced Anti-Detection:**
+       - Cloudscraper integration for all engines (bypasses Cloudflare, DataDome)
+       - Residential-quality browser fingerprinting with perfect header matching
+       - Smart delay patterns (3-6 seconds) with random "think time" injections
+       - Fresh scraper instances per request to avoid fingerprinting
+       - Chrome browser emulation with proper sec-ch-ua headers
+       - Response validation (minimum byte checks to detect block pages)
+     - **Enhanced Filtering:** Filters out blog posts, magazines, lists, rankings, and non-business results
+   - **Key Classes:**
+     - `MultiEngineSearcher` - Orchestrates search across all engines with fallback
+     - `BraveSearchScraper`, `YandexScraper`, `DuckDuckGoScraper` - Individual engine implementations
+     - `AntiDetectionHeaders` - Generates ultra-realistic browser fingerprints
+     - `SmartDelay` - Human-like timing with exponential backoff
+   
+2. **`scrapers.py` - Legacy Scraping Engine (Enhanced to use advanced_scrapers.py)**
    - **Problem Addressed:** Need to gather real business data from multiple sources without detection
-   - **Solution:** Intelligent HTTP scraping with advanced anti-detection techniques:
-     - Rotating user agents (10+ modern browser profiles)
-     - Realistic browser header fingerprinting
-     - Human-like delays (1.5-3.5 seconds between requests)
-     - Support for cloudscraper and fake-useragent libraries when available
-     - Multi-source aggregation (Yellow Pages, Yelp, Google Maps, Bing deep search)
+   - **Solution:** Now delegates to `advanced_scrapers.py` for maximum reliability
    - **Key Functions:**
-     - `scrape_yellow_pages()`, `scrape_yelp()`, `scrape_google_maps()` - Primary lead sources
-     - `deep_search_vulnerabilities()` - Bing-powered intelligence gathering with evidence extraction
+     - `scrape_yellow_pages()`, `scrape_yelp()`, `scrape_google_maps()` - Now use multi-engine search
+     - `scrape_bing_business_data()` - Updated to use `deep_search_business()` from advanced_scrapers
      - `analyze_business()` - Weakness detection and profit scoring algorithm
      - `calculate_real_roi()` - Revenue opportunity estimation based on identified weaknesses
 
-2. **`ai_generator.py` - Content Generation Engine**
+3. **`ai_generator.py` - Content Generation Engine**
    - **Problem Addressed:** Users struggle to write personalized, effective outreach messages at scale
    - **Solution:** Template-based generation with deep personalization using discovered lead intelligence
    - **Features:**
@@ -73,13 +87,31 @@ Preferred communication style: Simple, everyday language.
      - Dynamic variable substitution using business name, weakness, profit score
      - PDF report generation using ReportLab for professional intelligence documents
 
-3. **Anti-Detection Scraping Strategy (Iterative Development Visible in Codebase):**
-   - **Phase 1:** Basic scraping with static headers (`scrapers_backup.py` shows evolution)
+4. **Anti-Detection Scraping Strategy Evolution (October 2025 Update):**
+   - **Phase 1:** Basic scraping with static headers (`scrapers_backup.py`)
    - **Phase 2:** Rotating user agents and realistic headers (`SCRAPING_GUIDE.md`)
    - **Phase 3:** DuckDuckGo integration as easier alternative (`duckduckgo_scraper.py`)
-   - **Phase 4:** Advanced anti-detection with cloudscraper and fake-useragent (`super_scraper.py`, `advanced_scrapers.py`)
-   - **Design Rationale:** DuckDuckGo chosen as primary source due to less aggressive bot detection compared to Google/Bing
+   - **Phase 4:** Advanced cloudscraper integration (`super_scraper.py`)
+   - **Phase 5 (CURRENT):** Multi-engine system with intelligent fallback (`advanced_scrapers.py`)
+     - **Why:** Single-engine scrapers kept breaking when detected - multi-engine approach is more resilient
+     - **Key Innovation:** Each engine uses cloudscraper + perfect fingerprinting + longer delays (3-6s)
+     - **Result Detection:** Validates response size (DuckDuckGo >15KB) to detect block pages
+     - **Cooldown System:** If blocked, adds 10-15s cooldown before trying next engine
+   - **Design Rationale:** 
+     - DuckDuckGo = Most reliable, least aggressive blocking
+     - Brave = Privacy-focused, moderate blocking
+     - Yandex = Different blocking patterns (Russian engine)
    - **Proxy Support:** Infrastructure ready (`proxy_config.py`) but disabled by default to reduce costs
+   
+5. **Content Filtering (October 2025):**
+   - **Problem:** Lead hunter was returning blog posts, magazine articles, and "Top 10" lists instead of real businesses
+   - **Solution:** Enhanced keyword and regex-based filtering
+   - **Filters Applied:**
+     - Publications: magazine, newspaper, blog, article, tribune, times, journal
+     - List content: "2024 Top", "Best 10", "Top rated", rankings, awards
+     - Directories: Yelp, Yellow Pages, Thumbtack, Angi, HomeAdvisor
+     - How-to guides and complete guides
+   - **Result:** Only actual business names pass through to lead database
 
 ### Database Schema
 

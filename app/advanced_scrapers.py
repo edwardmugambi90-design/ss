@@ -150,19 +150,26 @@ class BraveSearchScraper:
         """Search Brave - tends to be more forgiving than Google"""
         results = []
         try:
-            SmartDelay.human_delay(2, 4)
+            SmartDelay.human_delay(3, 6)  # Longer delays
             
             # Brave search URL
             search_url = f"https://search.brave.com/search?q={quote_plus(query)}"
             
             headers = AntiDetectionHeaders.get_realistic_headers(engine='brave')
             
-            # Use cloudscraper if available
+            # ALWAYS use cloudscraper if available
             if HAS_CLOUDSCRAPER:
-                scraper = cloudscraper.create_scraper()
-                response = scraper.get(search_url, headers=headers, timeout=15)
+                scraper = cloudscraper.create_scraper(
+                    browser={
+                        'browser': 'chrome',
+                        'platform': 'windows',
+                        'mobile': False
+                    }
+                )
+                scraper.headers.update(headers)
+                response = scraper.get(search_url, timeout=20)
             else:
-                response = requests.get(search_url, headers=headers, timeout=15)
+                response = requests.get(search_url, headers=headers, timeout=20)
             
             if response.status_code == 200:
                 soup = BeautifulSoup(response.content, 'html.parser')
@@ -209,18 +216,26 @@ class YandexScraper:
         """Search Yandex - often more permissive for Western IPs"""
         results = []
         try:
-            SmartDelay.human_delay(2, 4)
+            SmartDelay.human_delay(3, 6)  # Longer delays
             
             # Yandex search URL
             search_url = f"https://yandex.com/search/?text={quote_plus(query)}"
             
             headers = AntiDetectionHeaders.get_realistic_headers(engine='yandex')
             
+            # ALWAYS use cloudscraper if available
             if HAS_CLOUDSCRAPER:
-                scraper = cloudscraper.create_scraper()
-                response = scraper.get(search_url, headers=headers, timeout=15)
+                scraper = cloudscraper.create_scraper(
+                    browser={
+                        'browser': 'chrome',
+                        'platform': 'windows',
+                        'mobile': False
+                    }
+                )
+                scraper.headers.update(headers)
+                response = scraper.get(search_url, timeout=20)
             else:
-                response = requests.get(search_url, headers=headers, timeout=15)
+                response = requests.get(search_url, headers=headers, timeout=20)
             
             if response.status_code == 200:
                 soup = BeautifulSoup(response.content, 'html.parser')
@@ -266,21 +281,30 @@ class DuckDuckGoScraper:
         """Search DuckDuckGo - still the most reliable"""
         results = []
         try:
-            SmartDelay.human_delay(2, 4)
+            SmartDelay.human_delay(3, 6)  # Longer delays
             
             search_url = f"https://html.duckduckgo.com/html/?q={quote_plus(query)}"
             
             headers = AntiDetectionHeaders.get_realistic_headers(engine='ddg')
             
-            # Fresh session each time to avoid fingerprinting
+            # ALWAYS use cloudscraper if available, with fresh instance
             if HAS_CLOUDSCRAPER:
-                scraper = cloudscraper.create_scraper()
-                response = scraper.get(search_url, headers=headers, timeout=15)
+                scraper = cloudscraper.create_scraper(
+                    browser={
+                        'browser': 'chrome',
+                        'platform': 'windows',
+                        'mobile': False
+                    }
+                )
+                scraper.headers.update(headers)
+                response = scraper.get(search_url, timeout=20)
             else:
+                # Fallback with fresh session
                 session = requests.Session()
-                response = session.get(search_url, headers=headers, timeout=15)
+                response = session.get(search_url, headers=headers, timeout=20)
             
-            if response.status_code == 200 and len(response.content) > 10000:
+            # Check for valid response (DuckDuckGo pages should be >15000 bytes)
+            if response.status_code == 200 and len(response.content) > 15000:
                 soup = BeautifulSoup(response.content, 'html.parser')
                 search_results = soup.find_all('div', class_='result')
                 
@@ -310,7 +334,11 @@ class DuckDuckGoScraper:
                     except Exception as e:
                         continue
             else:
-                print(f"  DDG Warning: Status {response.status_code}, Size {len(response.content)}")
+                print(f"  ⚠️ DDG blocked or empty: Status {response.status_code}, Size {len(response.content)} (need >15000)")
+                # If blocked, wait longer before next attempt
+                if len(response.content) < 10000:
+                    print(f"  💤 Likely blocked by DDG, adding cooldown...")
+                    SmartDelay.human_delay(10, 15)
                         
         except Exception as e:
             print(f"  DuckDuckGo error: {e}")
