@@ -619,24 +619,48 @@ def _fallback_scrape_yellow_pages(business_type, location):
                 
                 name_lower = business_name.lower()
                 
-                skip_keywords = ['yelp', 'yellow pages', 'yellowpages', 'wikipedia', 'facebook', 
-                               'thumbtack', 'angi', 'homeadvisor', 'bbb', 'better business',
-                               'directory', 'the best', 'top rated', 'find a',
-                               'near me', 'near you', 'expertise.com', 'houzz', 'porch',
-                               'just enter', 'enter your zip', 'zip code']
+                skip_keywords = [
+                    # Directories & Aggregators
+                    'yelp', 'yellow pages', 'yellowpages', 'wikipedia', 'facebook', 
+                    'thumbtack', 'angi', 'homeadvisor', 'bbb', 'better business',
+                    'directory', 'the best', 'top rated', 'find a',
+                    'near me', 'near you', 'expertise.com', 'houzz', 'porch',
+                    'just enter', 'enter your zip', 'zip code',
+                    # Publications & Media
+                    'magazine', 'newspaper', 'news', 'blog', 'article', 'post',
+                    'tribune', 'times', 'journal', 'gazette', 'herald', 'press',
+                    'chronicle', 'daily', 'weekly', 'monthly',
+                    # Lists & Rankings
+                    'list', 'ranking', 'guide', 'awards', 'winners', 'finalists',
+                    'top 10', 'best of', 'top rated', 'highly rated'
+                ]
                 
                 skip_patterns = [
+                    # Numbers + Lists
                     r'\d+\s+best',  # "10 Best..."
                     r'best\s+\d+',  # "Best 10..."
                     r'top\s+\d+',   # "Top 10..."
+                    r'\d+\s+top',   # "2024 Top..."
+                    r'20\d{2}.*(?:best|top|list)',  # "2024 Best/Top/List..."
+                    # Directories & Finders
                     r'find.*near',  # "Find X near..."
                     r'the\s+real\s+yellow',  # "The Real Yellow Pages"
+                    # Comparison & Rankings
                     r'best\s+\w+\s+in',  # "Best X in..."
                     r'best\s+\w+\s+near',  # "Best X near..."
                     r'top\s+\w+\s+in',  # "Top X in..."
                     r'top\s+\w+\s+near',  # "Top X near..."
                     r'\w+\s+near\s+you',  # "X near you"
                     r'free\s+estimate',  # "Free Estimate(s)"
+                    # Publications
+                    r'\w+\s+magazine',  # "Tampa Magazine", "City Magazine"
+                    r'\w+\s+news',  # "Local News"
+                    r'\w+\s+blog',  # "Dental Blog"
+                    r'how\s+to\s+',  # "How to find..."
+                    # Lists & Awards
+                    r'list\s+of',  # "List of dentists"
+                    r'awards?\s+20\d{2}',  # "Awards 2024"
+                    r'(?:complete|comprehensive|ultimate)\s+guide',  # "Complete Guide to..."
                 ]
                 
                 if len(business_name) < 3:
