@@ -566,20 +566,21 @@ def deep_search_vulnerabilities(business_name, location):
     return vulnerability_data
 
 def scrape_bing_business_data(business_name, location, use_duckduckgo=False):
-    """Main function - uses browser automation for comprehensive analysis with verifiable evidence
+    """Main function - uses ADVANCED MULTI-ENGINE scraping for maximum reliability
     
     Args:
         business_name: Name of the business to search
         location: Location of the business
-        use_duckduckgo: If True, use DuckDuckGo (easier to scrape, less likely to get blocked)
+        use_duckduckgo: Ignored - now always uses multi-engine approach
     """
-    if use_duckduckgo:
+    try:
+        from advanced_scrapers import deep_search_business
+        print("  🚀 Using ADVANCED multi-engine scraper (Brave, Yandex, DuckDuckGo)")
+        deep_data = deep_search_business(business_name, location)
+    except ImportError:
+        print("  ⚠️ Advanced scrapers not available, falling back to DuckDuckGo")
         from duckduckgo_scraper import deep_search_duckduckgo
         deep_data = deep_search_duckduckgo(business_name, location)
-    elif BROWSER_AVAILABLE:
-        deep_data = deep_search_vulnerabilities_with_browser(business_name, location)
-    else:
-        deep_data = deep_search_vulnerabilities(business_name, location)
     
     return {
         'reviews_found': len(deep_data['negative_reviews']),
@@ -595,43 +596,28 @@ def scrape_bing_business_data(business_name, location, use_duckduckgo=False):
     }
 
 def _fallback_scrape_yellow_pages(business_type, location):
-    """Scrape real businesses from DuckDuckGo - SUPER UNDETECTABLE"""
+    """Scrape real businesses using ADVANCED multi-engine approach"""
     clients = []
-    print(f"  Scraping DuckDuckGo for real {business_type} businesses...")
+    print(f"  🚀 Scraping {business_type} in {location} with multi-engine search...")
     
     try:
-        # Super undetectable headers - fresh for each request
-        headers = get_random_headers(referer='https://duckduckgo.com/')
+        # Use the advanced multi-engine scraper
+        from advanced_scrapers import search_multiple_engines
         
-        query = quote_plus(f"{business_type} {location}")
-        url = f"https://html.duckduckgo.com/html/?q={query}"
+        query = f"{business_type} {location}"
+        results = search_multiple_engines(query, max_results=15)
         
-        print(f"  DEBUG: Fetching URL: {url}")
-        # Use requests directly instead of session to avoid stale cookies
-        response = requests.get(url, headers=headers, timeout=15, allow_redirects=True)
-        print(f"  DEBUG: Response status: {response.status_code}, Content length: {len(response.content)}")
-        print(f"  DEBUG: Content-Type: {response.headers.get('Content-Type', 'unknown')}")
-        
-        soup = BeautifulSoup(response.content, 'html.parser')
-        
-        results = soup.find_all('div', class_='result')
-        print(f"  DEBUG: Found {len(results)} results in HTML")
+        print(f"  ✓ Found {len(results)} results from multi-engine search")
         
         for idx, result in enumerate(results[:10]):
             try:
-                title_elem = result.find('a', class_='result__a')
-                snippet_elem = result.find('a', class_='result__snippet')
-                url_elem = result.find('a', class_='result__url')
+                business_name = result.get('title', '')
+                result_url = result.get('url', '')
+                snippet = result.get('snippet', '')
                 
-                if title_elem:
-                    business_name = title_elem.get_text(strip=True)
-                    result_url = title_elem.get('href', '')
-                    snippet = snippet_elem.get_text(strip=True) if snippet_elem else ''
-                    display_url = url_elem.get_text(strip=True) if url_elem else ''
-                    
-                    print(f"    DEBUG Result #{idx+1}: {business_name[:50]}")
-                    
-                    name_lower = business_name.lower()
+                print(f"    → Result #{idx+1}: {business_name[:50]}")
+                
+                name_lower = business_name.lower()
                     
                     skip_keywords = ['yelp', 'yellow pages', 'yellowpages', 'wikipedia', 'facebook', 
                                    'thumbtack', 'angi', 'homeadvisor', 'bbb', 'better business',
@@ -665,45 +651,40 @@ def _fallback_scrape_yellow_pages(business_type, location):
                         print(f"    SKIP: Matches skip pattern")
                         continue
                     
-                    print(f"    ✓ ADDED: {business_name[:50]}")
-                    
-                    phone = ''
-                    phone_match = re.search(r'\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}', snippet)
-                    if phone_match:
-                        phone = phone_match.group(0)
-                    
-                    website = ''
-                    if display_url:
-                        if display_url.startswith('http'):
-                            website = display_url
-                        else:
-                            website = f'https://{display_url}'
-                    
-                    # PERFORMANCE FIX: Skip deep search during initial scraping
-                    # Deep search will be done later on-demand for selected leads
-                    clients.append({
-                        'business_name': business_name[:100],
-                        'rating': 0.0,
-                        'website': website,
-                        'phone': phone,
-                        'email': '',
-                        'address': location,
-                        'source': 'Yellow Pages',
-                        'source_url': result_url,
-                        'reviews_count': 0,
-                        'negative_reviews_count': 0,
-                        'has_social_media': False,
-                        'social_platforms': [],
-                        'social_media_links': {},
-                        'online_mentions': 0,
-                        'response_rate': 0,
-                        'website_speed': 'Unknown',
-                        'bing_intelligence': {},
-                        'evidence_sources': []
-                    })
-                    
-                    if len(clients) >= 2:
-                        break
+                print(f"    ✓ ADDED: {business_name[:50]}")
+                
+                phone = ''
+                phone_match = re.search(r'\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}', snippet)
+                if phone_match:
+                    phone = phone_match.group(0)
+                
+                website = result_url if result_url.startswith('http') else ''
+                
+                # PERFORMANCE FIX: Skip deep search during initial scraping
+                # Deep search will be done later on-demand for selected leads
+                clients.append({
+                    'business_name': business_name[:100],
+                    'rating': 0.0,
+                    'website': website,
+                    'phone': phone,
+                    'email': '',
+                    'address': location,
+                    'source': f'Multi-Engine ({result.get("source", "Search")})',
+                    'source_url': result_url,
+                    'reviews_count': 0,
+                    'negative_reviews_count': 0,
+                    'has_social_media': False,
+                    'social_platforms': [],
+                    'social_media_links': {},
+                    'online_mentions': 0,
+                    'response_rate': 0,
+                    'website_speed': 'Unknown',
+                    'bing_intelligence': {},
+                    'evidence_sources': []
+                })
+                
+                if len(clients) >= 2:
+                    break
                         
             except Exception as e:
                 print(f"  Error parsing result: {e}")
