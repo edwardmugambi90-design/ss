@@ -618,38 +618,38 @@ def _fallback_scrape_yellow_pages(business_type, location):
                 print(f"    → Result #{idx+1}: {business_name[:50]}")
                 
                 name_lower = business_name.lower()
-                    
-                    skip_keywords = ['yelp', 'yellow pages', 'yellowpages', 'wikipedia', 'facebook', 
-                                   'thumbtack', 'angi', 'homeadvisor', 'bbb', 'better business',
-                                   'directory', 'the best', 'top rated', 'find a',
-                                   'near me', 'near you', 'expertise.com', 'houzz', 'porch',
-                                   'just enter', 'enter your zip', 'zip code']
-                    
-                    skip_patterns = [
-                        r'\d+\s+best',  # "10 Best..."
-                        r'best\s+\d+',  # "Best 10..."
-                        r'top\s+\d+',   # "Top 10..."
-                        r'find.*near',  # "Find X near..."
-                        r'the\s+real\s+yellow',  # "The Real Yellow Pages"
-                        r'best\s+\w+\s+in',  # "Best X in..."
-                        r'best\s+\w+\s+near',  # "Best X near..."
-                        r'top\s+\w+\s+in',  # "Top X in..."
-                        r'top\s+\w+\s+near',  # "Top X near..."
-                        r'\w+\s+near\s+you',  # "X near you"
-                        r'free\s+estimate',  # "Free Estimate(s)"
-                    ]
-                    
-                    if len(business_name) < 3:
-                        print(f"    SKIP: Too short")
-                        continue
-                    
-                    if any(skip in name_lower for skip in skip_keywords):
-                        print(f"    SKIP: Matches skip keyword")
-                        continue
-                    
-                    if any(re.search(pattern, name_lower) for pattern in skip_patterns):
-                        print(f"    SKIP: Matches skip pattern")
-                        continue
+                
+                skip_keywords = ['yelp', 'yellow pages', 'yellowpages', 'wikipedia', 'facebook', 
+                               'thumbtack', 'angi', 'homeadvisor', 'bbb', 'better business',
+                               'directory', 'the best', 'top rated', 'find a',
+                               'near me', 'near you', 'expertise.com', 'houzz', 'porch',
+                               'just enter', 'enter your zip', 'zip code']
+                
+                skip_patterns = [
+                    r'\d+\s+best',  # "10 Best..."
+                    r'best\s+\d+',  # "Best 10..."
+                    r'top\s+\d+',   # "Top 10..."
+                    r'find.*near',  # "Find X near..."
+                    r'the\s+real\s+yellow',  # "The Real Yellow Pages"
+                    r'best\s+\w+\s+in',  # "Best X in..."
+                    r'best\s+\w+\s+near',  # "Best X near..."
+                    r'top\s+\w+\s+in',  # "Top X in..."
+                    r'top\s+\w+\s+near',  # "Top X near..."
+                    r'\w+\s+near\s+you',  # "X near you"
+                    r'free\s+estimate',  # "Free Estimate(s)"
+                ]
+                
+                if len(business_name) < 3:
+                    print(f"    SKIP: Too short")
+                    continue
+                
+                if any(skip in name_lower for skip in skip_keywords):
+                    print(f"    SKIP: Matches skip keyword")
+                    continue
+                
+                if any(re.search(pattern, name_lower) for pattern in skip_patterns):
+                    print(f"    SKIP: Matches skip pattern")
+                    continue
                     
                 print(f"    ✓ ADDED: {business_name[:50]}")
                 

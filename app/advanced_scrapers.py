@@ -230,6 +230,7 @@ class YandexScraper:
                 
                 for result in search_results[:max_results]:
                     try:
+                        title_link = None
                         title_elem = result.find('a', class_='organic__url') or result.find('h2')
                         if title_elem:
                             title_link = title_elem.find('a') if title_elem.name != 'a' else title_elem
